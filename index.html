@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <title>For Prajin · 365 Days With You | 2027</title>
+  <style>
+    :root {
+      --ink: #292929;
+      --muted: #858585;
+      --line: #eeeeee;
+      --soft: #f8f7f5;
+      --pink: #e8a8b8;
+      --pink-dark: #b96f85;
+      --locked: #f3f3f3;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: #fff; color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    .wrap { width: min(920px, 92%); margin: 0 auto; padding: 42px 0 64px; }
+    .welcome { min-height: 85vh; display: flex; align-items: center; justify-content: center; text-align: center; }
+    .welcome-card { width: min(520px, 100%); padding: 28px 20px 34px; }
+    .welcome-photo { width: min(290px, 78vw); max-height: 360px; object-fit: cover; object-position: center 30%; border-radius: 18px; border: 8px solid #fff; box-shadow: 0 8px 34px #00000012; }
+    .welcome h1 { margin-top: 22px; }
+    .welcome .subtitle { max-width: 360px; margin: 0 auto; }
+    .start-btn { margin-top: 24px; border: 0; border-radius: 99px; padding: 14px 22px; background: #292929; color: white; font: inherit; cursor: pointer; }
+    #calendarApp { display: none; }
+    #calendarApp.visible { display: block; }
+    header { text-align: center; padding: 24px 12px 34px; }
+    .eyebrow { color: var(--pink-dark); letter-spacing: .22em; text-transform: uppercase; font-size: 11px; }
+    h1 { font-family: Georgia, serif; font-weight: 400; font-size: clamp(34px, 7vw, 58px); margin: 12px 0 8px; }
+    .subtitle { color: var(--muted); font-size: 14px; line-height: 1.7; }
+    .today { display: inline-block; margin-top: 18px; padding: 9px 15px; border: 1px solid var(--line); border-radius: 99px; color: #777; font-size: 12px; }
+    .month-nav { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin: 0 auto 22px; }
+    .month-nav button, .action {
+      border: 1px solid var(--line); background: white; color: #555; border-radius: 99px;
+      padding: 9px 13px; cursor: pointer; font: inherit; font-size: 12px;
+    }
+    .month-nav button.active { background: #292929; border-color: #292929; color: white; }
+    .month-title { display: flex; justify-content: space-between; align-items: baseline; margin: 18px 2px 14px; }
+    .month-title h2 { font: 400 27px Georgia, serif; margin: 0; }
+    .month-title span { color: var(--muted); font-size: 12px; }
+    .weekdays, .calendar { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; }
+    .weekdays div { text-align: center; color: #aaa; font-size: 10px; letter-spacing: .08em; padding: 8px 0; }
+    .day {
+      min-height: 76px; border: 1px solid var(--line); background: white; border-radius: 12px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px;
+      color: #444; cursor: pointer; transition: .15s ease;
+    }
+    .day .num { font-size: 16px; }
+    .day .state { font-size: 9px; color: #aaa; }
+    .day.available { border-color: #e8c3cc; background: #fffafb; }
+    .day.available .state { color: var(--pink-dark); }
+    .day.opened { background: #fbf7f5; border-color: #eadedb; }
+    .day.locked { background: var(--locked); color: #bcbcbc; cursor: not-allowed; }
+    .day:disabled { opacity: 1; }
+    .day:not(:disabled):hover { transform: translateY(-2px); border-color: var(--pink); }
+    .note { color: var(--muted); text-align: center; font-size: 11px; line-height: 1.7; margin: 22px 0 0; }
+    .overlay { display: none; position: fixed; inset: 0; background: rgba(25,25,25,.35); padding: 18px; align-items: center; justify-content: center; }
+    .overlay.show { display: flex; }
+    .modal { background: white; width: min(460px, 100%); padding: 30px 26px 24px; border-radius: 20px; text-align: center; box-shadow: 0 20px 70px #0002; }
+    .modal .small { color: var(--pink-dark); letter-spacing: .18em; font-size: 10px; text-transform: uppercase; }
+    .modal h3 { font: 400 29px Georgia, serif; margin: 12px 0 18px; }
+    .message { font: 18px/1.8 Georgia, serif; color: #555; white-space: pre-wrap; }
+    .modal-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+    .action.primary { background: #292929; color: white; border-color: #292929; }
+    .close { margin-top: 18px; border: 0; background: none; color: #999; cursor: pointer; font: inherit; font-size: 12px; }
+    footer { text-align: center; margin-top: 44px; color: #aaa; font: 13px Georgia, serif; }
+    @media (max-width: 520px) {
+      .wrap { padding-top: 24px; }
+      .weekdays, .calendar { gap: 5px; }
+      .day { min-height: 59px; border-radius: 9px; }
+      .day .num { font-size: 14px; }
+      .day .state { font-size: 8px; }
+      .month-title h2 { font-size: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <section class="welcome" id="welcomeScreen">
+    <div class="welcome-card">
+      <div class="eyebrow">a little surprise, made with love</div>
+      <img class="welcome-photo" src="prajin-memory.jpg" alt="A special childhood memory">
+      <h1>Hey Prajin 🤍</h1>
+      <p class="subtitle">Oru chinna memory… and 365 little messages, just for you. Every day, one new reason to smile.</p>
+      <button class="start-btn" id="startCalendar">Open your 2027 calendar ♡</button>
+    </div>
+  </section>
+  <div id="calendarApp">
+  <main class="wrap">
+    <header>
+      <div class="eyebrow">A little love, every day</div>
+      <h1>365 Days With You</h1>
+      <div class="subtitle">One calendar. 365 little reminders.<br>Made just for you, with love.</div>
+      <div class="today" id="todayLabel">2027 · your year of little surprises</div>
+    </header>
+
+    <nav class="month-nav" id="monthNav" aria-label="Choose month"></nav>
+    <section aria-live="polite">
+      <div class="month-title">
+        <h2 id="monthTitle">January</h2>
+        <span id="monthCount"></span>
+      </div>
+      <div class="weekdays">
+        <div>SUN</div><div>MON</div><div>TUE</div><div>WED</div><div>THU</div><div>FRI</div><div>SAT</div>
+      </div>
+      <div class="calendar" id="calendar"></div>
+    </section>
+    <p class="note">A new message opens on its date. Earlier messages stay open, and future dates stay locked. 🤍</p>
+    <footer>made with love · 2027</footer>
+  </main>
+  </div>
+
+  <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="small">your little message</div>
+      <h3 id="modalTitle">January 1, 2027</h3>
+      <div class="message" id="messageText"></div>
+      <div class="modal-actions">
+        <button class="action primary" id="shareBtn">Share on WhatsApp ↗</button>
+        <button class="action" id="copyBtn">Copy message</button>
+      </div>
+      <button class="close" id="closeBtn">Close</button>
+    </div>
+  </div>
+
+  <script>
+    // All 365 daily messages are stored here.
+    const messages = [
+  "Happy New Year, my love! ❤️ Indha 2027-la ovvoru naalum unakku oru chinna reminder: nee enakku romba special. Let's make beautiful memories together. 🥹",
+  "Un smile-a ninaicha, life innum meaningful-ah theriyudhu. I hope today treats you kindly. ☁️",
+  "Un voice nyabagam vandha, naan evlo lucky-nu puriyudhu. Always remember, you matter to me. 🥹",
+  "Un kooda pesina moments-a yosicha, ordinary day-um special-a feel aagudhu. You make my world softer. 🌷",
+  "Un presence-a feel pannumbodhu, enakku veedu maadhiri oru feeling varudhu. Un dreams ellam nalla nadakkanum. 🌙",
+  "Un sirippu nyabagam vandha, future pathi nalla hopes varudhu. Un kooda innum neraya memories create pannanum. 💌",
+  "Un kindness-a paakkumbodhu, en face-la smile automatic-ah vandhudum. One more day of loving you. 💞",
+  "Unna pathi yosikkira ovvoru muraiyum, en heart konjam light-a aagidum. Stay happy, my favourite person. ✨",
+  "Un kooda irundha chinna moments kooda, life innum meaningful-ah theriyudhu. Namma story enakku romba special. 📖",
+  "Un message varumbodhu, naan evlo lucky-nu puriyudhu. Unakku neraya love anuppuren. 🫶",
+  "Un kannula irukkura warmth-a ninaicha, ordinary day-um special-a feel aagudhu. Unna romba appreciate panren. 🤍",
+  "Un patience-a paakkumbodhu, enakku veedu maadhiri oru feeling varudhu. Unakku neraya love anuppuren. 🫶",
+  "Un care-a feel pannumbodhu, future pathi nalla hopes varudhu. Unna romba appreciate panren. 🤍",
+  "Un peru screen-la therinja, en face-la smile automatic-ah vandhudum. Innaikum unna dhaan choose panren. 💗",
+  "Un kooda future-a imagine pannumbodhu, en heart konjam light-a aagidum. You are my favourite notification. 💬",
+  "Un simple-aana words kooda, life innum meaningful-ah theriyudhu. I am always cheering for you. 🤍",
+  "Un kural ketta udane, naan evlo lucky-nu puriyudhu. En love unakku eppovum irukkum. ❤️",
+  "Unna miss pannura nerathula, ordinary day-um special-a feel aagudhu. Thank you for being you. ❤️",
+  "Un happiness-a paakkumbodhu, enakku veedu maadhiri oru feeling varudhu. I hope today treats you kindly. ☁️",
+  "Namma memories-a thirumbi paakkumbodhu, future pathi nalla hopes varudhu. Always remember, you matter to me. 🥹",
+  "Un honesty-a ninaicha, en face-la smile automatic-ah vandhudum. You make my world softer. 🌷",
+  "Un little habits-a gavanikkumbodhu, en heart konjam light-a aagidum. Un dreams ellam nalla nadakkanum. 🌙",
+  "Un kooda share pannina secrets-a ninaicha, life innum meaningful-ah theriyudhu. You make my world softer. 🌷",
+  "Un support nyabagam vandha, naan evlo lucky-nu puriyudhu. Un dreams ellam nalla nadakkanum. 🌙",
+  "Un presence enakku kidaikkumbodhu, ordinary day-um special-a feel aagudhu. Un kooda innum neraya memories create pannanum. 💌",
+  "Unna nenacha, nee enakku evlo important-nu nyabagam varudhu. One more day of loving you. 💞",
+  "Un smile-a ninaicha, enakku solla words kammi aagidudhu. Stay happy, my favourite person. ✨",
+  "Un voice nyabagam vandha, enakku oru beautiful reason kidaikkudhu. Namma story enakku romba special. 📖",
+  "Un kooda pesina moments-a yosicha, en day azhaga maaridum. Unakku neraya love anuppuren. 🫶",
+  "Un presence-a feel pannumbodhu, enakku oru special smile vandhudum. Unna romba appreciate panren. 🤍",
+  "Un sirippu nyabagam vandha, en mind-ku calm kidaikkudhu. Innaikum unna dhaan choose panren. 💗",
+  "Un kindness-a paakkumbodhu, un mela irukkura love innum strong aagudhu. You are my favourite notification. 💬",
+  "Unna pathi yosikkira ovvoru muraiyum, nee enakku evlo important-nu nyabagam varudhu. I am always cheering for you. 🤍",
+  "Un kooda irundha chinna moments kooda, enakku solla words kammi aagidudhu. You are my favourite notification. 💬",
+  "Un message varumbodhu, enakku oru beautiful reason kidaikkudhu. I am always cheering for you. 🤍",
+  "Un kannula irukkura warmth-a ninaicha, en day azhaga maaridum. En love unakku eppovum irukkum. ❤️",
+  "Un patience-a paakkumbodhu, enakku oru special smile vandhudum. Thank you for being you. ❤️",
+  "Un care-a feel pannumbodhu, en mind-ku calm kidaikkudhu. I hope today treats you kindly. ☁️",
+  "Un peru screen-la therinja, un mela irukkura love innum strong aagudhu. Always remember, you matter to me. 🥹",
+  "Un kooda future-a imagine pannumbodhu, nee enakku evlo important-nu nyabagam varudhu. You make my world softer. 🌷",
+  "Un simple-aana words kooda, enakku solla words kammi aagidudhu. Un dreams ellam nalla nadakkanum. 🌙",
+  "Un kural ketta udane, enakku oru beautiful reason kidaikkudhu. Un kooda innum neraya memories create pannanum. 💌",
+  "Unna miss pannura nerathula, en day azhaga maaridum. One more day of loving you. 💞",
+  "Un happiness-a paakkumbodhu, enakku oru special smile vandhudum. Stay happy, my favourite person. ✨",
+  "Namma memories-a thirumbi paakkumbodhu, en mind-ku calm kidaikkudhu. One more day of loving you. 💞",
+  "Un honesty-a ninaicha, un mela irukkura love innum strong aagudhu. Stay happy, my favourite person. ✨",
+  "Un little habits-a gavanikkumbodhu, nee enakku evlo important-nu nyabagam varudhu. Namma story enakku romba special. 📖",
+  "Un kooda share pannina secrets-a ninaicha, enakku solla words kammi aagidudhu. Unakku neraya love anuppuren. 🫶",
+  "Un support nyabagam vandha, enakku oru beautiful reason kidaikkudhu. Unna romba appreciate panren. 🤍",
+  "Un presence enakku kidaikkumbodhu, en day azhaga maaridum. Innaikum unna dhaan choose panren. 💗",
+  "Unna nenacha, naan evlo lucky-nu puriyudhu. You are my favourite notification. 💬",
+  "Un smile-a ninaicha, ordinary day-um special-a feel aagudhu. I am always cheering for you. 🤍",
+  "Un voice nyabagam vandha, enakku veedu maadhiri oru feeling varudhu. En love unakku eppovum irukkum. ❤️",
+  "Un kooda pesina moments-a yosicha, future pathi nalla hopes varudhu. Thank you for being you. ❤️",
+  "Un presence-a feel pannumbodhu, en face-la smile automatic-ah vandhudum. I hope today treats you kindly. ☁️",
+  "Un sirippu nyabagam vandha, namma bond mela nambikkai adhigamaagudhu. Thank you for being you. ❤️",
+  "Un kindness-a paakkumbodhu, life innum meaningful-ah theriyudhu. I hope today treats you kindly. ☁️",
+  "Unna pathi yosikkira ovvoru muraiyum, naan evlo lucky-nu puriyudhu. Always remember, you matter to me. 🥹",
+  "Un kooda irundha chinna moments kooda, ordinary day-um special-a feel aagudhu. You make my world softer. 🌷",
+  "Un message varumbodhu, enakku veedu maadhiri oru feeling varudhu. Un dreams ellam nalla nadakkanum. 🌙",
+  "Un kannula irukkura warmth-a ninaicha, future pathi nalla hopes varudhu. Un kooda innum neraya memories create pannanum. 💌",
+  "Un patience-a paakkumbodhu, en face-la smile automatic-ah vandhudum. One more day of loving you. 💞",
+  "Un care-a feel pannumbodhu, namma bond mela nambikkai adhigamaagudhu. Stay happy, my favourite person. ✨",
+  "Un peru screen-la therinja, life innum meaningful-ah theriyudhu. Namma story enakku romba special. 📖",
+  "Un kooda future-a imagine pannumbodhu, naan evlo lucky-nu puriyudhu. Unakku neraya love anuppuren. 🫶",
+  "Un simple-aana words kooda, ordinary day-um special-a feel aagudhu. Unna romba appreciate panren. 🤍",
+  "Un kural ketta udane, enakku veedu maadhiri oru feeling varudhu. Unakku neraya love anuppuren. 🫶",
+  "Unna miss pannura nerathula, future pathi nalla hopes varudhu. Unna romba appreciate panren. 🤍",
+  "Un happiness-a paakkumbodhu, en face-la smile automatic-ah vandhudum. Innaikum unna dhaan choose panren. 💗",
+  "Namma memories-a thirumbi paakkumbodhu, namma bond mela nambikkai adhigamaagudhu. You are my favourite notification. 💬",
+  "Un honesty-a ninaicha, life innum meaningful-ah theriyudhu. I am always cheering for you. 🤍",
+  "Un little habits-a gavanikkumbodhu, naan evlo lucky-nu puriyudhu. En love unakku eppovum irukkum. ❤️",
+  "Un kooda share pannina secrets-a ninaicha, ordinary day-um special-a feel aagudhu. Thank you for being you. ❤️",
+  "Un support nyabagam vandha, enakku veedu maadhiri oru feeling varudhu. I hope today treats you kindly. ☁️",
+  "Un presence enakku kidaikkumbodhu, future pathi nalla hopes varudhu. Always remember, you matter to me. 🥹",
+  "Unna nenacha, enakku oru beautiful reason kidaikkudhu. You make my world softer. 🌷",
+  "Un smile-a ninaicha, en heart konjam light-a aagidum. Un dreams ellam nalla nadakkanum. 🌙",
+  "Un voice nyabagam vandha, enakku oru special smile vandhudum. You make my world softer. 🌷",
+  "Un kooda pesina moments-a yosicha, en mind-ku calm kidaikkudhu. Un dreams ellam nalla nadakkanum. 🌙",
+  "Un presence-a feel pannumbodhu, un mela irukkura love innum strong aagudhu. Un kooda innum neraya memories create pannanum. 💌",
+  "Un sirippu nyabagam vandha, nee enakku evlo important-nu nyabagam varudhu. One more day of loving you. 💞",
+  "Un kindness-a paakkumbodhu, enakku solla words kammi aagidudhu. Stay happy, my favourite person. ✨",
+  "Unna pathi yosikkira ovvoru muraiyum, enakku oru beautiful reason kidaikkudhu. Namma story enakku romba special. 📖",
+  "Un kooda irundha chinna moments kooda, en heart konjam light-a aagidum. Unakku neraya love anuppuren. 🫶",
+  "Un message varumbodhu, enakku oru special smile vandhudum. Unna romba appreciate panren. 🤍",
+  "Un kannula irukkura warmth-a ninaicha, en mind-ku calm kidaikkudhu. Innaikum unna dhaan choose panren. 💗",
+  "Un patience-a paakkumbodhu, un mela irukkura love innum strong aagudhu. You are my favourite notification. 💬",
+  "Un care-a feel pannumbodhu, nee enakku evlo important-nu nyabagam varudhu. I am always cheering for you. 🤍",
+  "Un peru screen-la therinja, enakku solla words kammi aagidudhu. You are my favourite notification. 💬",
+  "Un kooda future-a imagine pannumbodhu, enakku oru beautiful reason kidaikkudhu. I am always cheering for you. 🤍",
+  "Un simple-aana words kooda, en heart konjam light-a aagidum. En love unakku eppovum irukkum. ❤️",
+  "Un kural ketta udane, enakku oru special smile vandhudum. Thank you for being you. ❤️",
+  "Unna miss pannura nerathula, en mind-ku calm kidaikkudhu. I hope today treats you kindly. ☁️",
+  "Un happiness-a paakkumbodhu, un mela irukkura love innum strong aagudhu. Always remember, you matter to me. 🥹",
+  "Namma memories-a thirumbi paakkumbodhu, nee enakku evlo important-nu nyabagam varudhu. You make my world softer. 🌷",
+  "Un honesty-a ninaicha, enakku solla words kammi aagidudhu. Un dreams ellam nalla nadakkanum. 🌙",
+  "Un little habits-a gavanikkumbodhu, enakku oru beautiful reason kidaikkudhu. Un kooda innum neraya memories create pannanum. 💌",
+  "Un kooda share pannina secrets-a ninaicha, en heart konjam light-a aagidum. One more day of loving you. 💞",
+  "Un support nyabagam vandha, enakku oru special smile vandhudum. Stay happy, my favourite person. ✨",
+  "Un presence enakku kidaikkumbodhu, en mind-ku calm kidaikkudhu. One more day of loving you. 💞",
+  "Unna nenacha, enakku veedu maadhiri oru feeling varudhu. Stay happy, my favourite person. ✨",
+  "Un smile-a ninaicha, future pathi nalla hopes varudhu. Namma story enakku romba special. 📖",
+  "Un voice nyabagam vandha, en face-la smile automatic-ah vandhudum. Unakku neraya love anuppuren. 🫶",
+  "Un kooda pesina moments-a yosicha, namma bond mela nambikkai adhigamaagudhu. Unna romba appreciate panren. 🤍",
+  "Un presence-a feel pannumbodhu, en day azhaga maaridum. Innaikum unna dhaan choose panren. 💗",
+  "Un sirippu nyabagam vandha, naan evlo lucky-nu puriyudhu. You are my favourite notification. 💬",
+  "Un kindness-a paakkumbodhu, ordinary day-um special-a feel aagudhu. I am always cheering for you. 🤍",
+  "Unna pathi yosikkira ovvoru muraiyum, enakku veedu maadhiri oru feeling varudhu. En love unakku eppovum irukkum. ❤️",
+  "Un kooda irundha chinna moments kooda, future pathi nalla hopes varudhu. Thank you for being you. ❤️",
+  "Un message varumbodhu, en face-la smile automatic-ah vandhudum. I hope today treats you kindly. ☁️",
+  "Un kannula irukkura warmth-a ninaicha, namma bond mela nambikkai adhigamaagudhu. Thank you for being you. ❤️",
+  "Un patience-a paakkumbodhu, en day azhaga maaridum. I hope today treats you kindly. ☁️",
+  "Un care-a feel pannumbodhu, naan evlo lucky-nu puriyudhu. Always remember, you matter to me. 🥹",
+  "Un peru screen-la therinja, ordinary day-um special-a feel aagudhu. You make my world softer. 🌷",
+  "Un kooda future-a imagine pannumbodhu, enakku veedu maadhiri oru feeling varudhu. Un dreams ellam nalla nadakkanum. 🌙",
+  "Un simple-aana words kooda, future pathi nalla hopes varudhu. Un kooda innum neraya memories create pannanum. 💌",
+  "Un kural ketta udane, en face-la smile automatic-ah vandhudum. One more day of loving you. 💞",
+  "Unna miss pannura nerathula, namma bond mela nambikkai adhigamaagudhu. Stay happy, my favourite person. ✨",
+  "Un happiness-a paakkumbodhu, en day azhaga maaridum. Namma story enakku romba special. 📖",
+  "Namma memories-a thirumbi paakkumbodhu, naan evlo lucky-nu puriyudhu. Unakku neraya love anuppuren. 🫶",
+  "Un honesty-a ninaicha, ordinary day-um special-a feel aagudhu. Unna romba appreciate panren. 🤍",
+  "Un little habits-a gavanikkumbodhu, enakku veedu maadhiri oru feeling varudhu. Unakku neraya love anuppuren. 🫶",
+  "Un kooda share pannina secrets-a ninaicha, future pathi nalla hopes varudhu. Unna romba appreciate panren. 🤍",
+  "Un support nyabagam vandha, en face-la smile automatic-ah vandhudum. Innaikum unna dhaan choose panren. 💗",
+  "Un presence enakku kidaikkumbodhu, namma bond mela nambikkai adhigamaagudhu. You are my favourite notification. 💬",
+  "Unna nenacha, life innum meaningful-ah theriyudhu. I am always cheering for you. 🤍",
+  "Un smile-a ninaicha, en mind-ku calm kidaikkudhu. En love unakku eppovum irukkum. ❤️",
+  "Un voice nyabagam vandha, un mela irukkura love innum strong aagudhu. Thank you for being you. ❤️",
+  "Un kooda pesina moments-a yosicha, nee enakku evlo important-nu nyabagam varudhu. I hope today treats you kindly. ☁️",
+  "Un presence-a feel pannumbodhu, enakku solla words kammi aagidudhu. Always remember, you matter to me. 🥹",
+  "Un sirippu nyabagam vandha, enakku oru beautiful reason kidaikkudhu. You make my world softer. 🌷",
+  "Un kindness-a paakkumbodhu, en heart konjam light-a aagidum. Un dreams ellam nalla nadakkanum. 🌙",
+  "Unna pathi yosikkira ovvoru muraiyum, life innum meaningful-ah theriyudhu. You make my world softer. 🌷",
+  "Un kooda irundha chinna moments kooda, en mind-ku calm kidaikkudhu. Un dreams ellam nalla nadakkanum. 🌙",
+  "Un message varumbodhu, un mela irukkura love innum strong aagudhu. Un kooda innum neraya memories create pannanum. 💌",
+  "Un kannula irukkura warmth-a ninaicha, nee enakku evlo important-nu nyabagam varudhu. One more day of loving you. 💞",
+  "Un patience-a paakkumbodhu, enakku solla words kammi aagidudhu. Stay happy, my favourite person. ✨",
+  "Un care-a feel pannumbodhu, enakku oru beautiful reason kidaikkudhu. Namma story enakku romba special. 📖",
+  "Un peru screen-la therinja, en heart konjam light-a aagidum. Unakku neraya love anuppuren. 🫶",
+  "Un kooda future-a imagine pannumbodhu, life innum meaningful-ah theriyudhu. Unna romba appreciate panren. 🤍",
+  "Un simple-aana words kooda, en mind-ku calm kidaikkudhu. Innaikum unna dhaan choose panren. 💗",
+  "Un kural ketta udane, un mela irukkura love innum strong aagudhu. You are my favourite notification. 💬",
+  "Unna miss pannura nerathula, nee enakku evlo important-nu nyabagam varudhu. I am always cheering for you. 🤍",
+  "Un happiness-a paakkumbodhu, enakku solla words kammi aagidudhu. You are my favourite notification. 💬",
+  "Namma memories-a thirumbi paakkumbodhu, enakku oru beautiful reason kidaikkudhu. I am always cheering for you. 🤍",
+  "Un honesty-a ninaicha, en heart konjam light-a aagidum. En love unakku eppovum irukkum. ❤️",
+  "Un little habits-a gavanikkumbodhu, life innum meaningful-ah theriyudhu. Thank you for being you. ❤️",
+  "Un kooda share pannina secrets-a ninaicha, en mind-ku calm kidaikkudhu. I hope today treats you kindly. ☁️",
+  "Un support nyabagam vandha, un mela irukkura love innum strong aagudhu. Always remember, you matter to me. 🥹",
+  "Un presence enakku kidaikkumbodhu, nee enakku evlo important-nu nyabagam varudhu. You make my world softer. 🌷",
+  "Unna nenacha, en face-la smile automatic-ah vandhudum. Un dreams ellam nalla nadakkanum. 🌙",
+  "Un smile-a ninaicha, namma bond mela nambikkai adhigamaagudhu. Un kooda innum neraya memories create pannanum. 💌",
+  "Un voice nyabagam vandha, en day azhaga maaridum. One more day of loving you. 💞",
+  "Un kooda pesina moments-a yosicha, enakku oru special smile vandhudum. Stay happy, my favourite person. ✨",
+  "Un presence-a feel pannumbodhu, ordinary day-um special-a feel aagudhu. One more day of loving you. 💞",
+  "Un sirippu nyabagam vandha, enakku veedu maadhiri oru feeling varudhu. Stay happy, my favourite person. ✨",
+  "Un kindness-a paakkumbodhu, future pathi nalla hopes varudhu. Namma story enakku romba special. 📖",
+  "Unna pathi yosikkira ovvoru muraiyum, en face-la smile automatic-ah vandhudum. Unakku neraya love anuppuren. 🫶",
+  "Un kooda irundha chinna moments kooda, namma bond mela nambikkai adhigamaagudhu. Unna romba appreciate panren. 🤍",
+  "Un message varumbodhu, en day azhaga maaridum. Innaikum unna dhaan choose panren. 💗",
+  "Un kannula irukkura warmth-a ninaicha, enakku oru special smile vandhudum. You are my favourite notification. 💬",
+  "Un patience-a paakkumbodhu, ordinary day-um special-a feel aagudhu. I am always cheering for you. 🤍",
+  "Un care-a feel pannumbodhu, enakku veedu maadhiri oru feeling varudhu. En love unakku eppovum irukkum. ❤️",
+  "Un peru screen-la therinja, future pathi nalla hopes varudhu. Thank you for being you. ❤️",
+  "Un kooda future-a imagine pannumbodhu, en face-la smile automatic-ah vandhudum. I hope today treats you kindly. ☁️",
+  "Un simple-aana words kooda, namma bond mela nambikkai adhigamaagudhu. Thank you for being you. ❤️",
+  "Un kural ketta udane, en day azhaga maaridum. I hope today treats you kindly. ☁️",
+  "Unna miss pannura nerathula, enakku oru special smile vandhudum. Always remember, you matter to me. 🥹",
+  "Un happiness-a paakkumbodhu, ordinary day-um special-a feel aagudhu. You make my world softer. 🌷",
+  "Namma memories-a thirumbi paakkumbodhu, enakku veedu maadhiri oru feeling varudhu. Un dreams ellam nalla nadakkanum. 🌙",
+  "Un honesty-a ninaicha, future pathi nalla hopes varudhu. Un kooda innum neraya memories create pannanum. 💌",
+  "Un little habits-a gavanikkumbodhu, en face-la smile automatic-ah vandhudum. One more day of loving you. 💞",
+  "Un kooda share pannina secrets-a ninaicha, namma bond mela nambikkai adhigamaagudhu. Stay happy, my favourite person. ✨",
+  "Un support nyabagam vandha, en day azhaga maaridum. Namma story enakku romba special. 📖",
+  "Un presence enakku kidaikkumbodhu, enakku oru special smile vandhudum. Unakku neraya love anuppuren. 🫶",
+  "Unna nenacha, un mela irukkura love innum strong aagudhu. Unna romba appreciate panren. 🤍",
+  "Un smile-a ninaicha, nee enakku evlo important-nu nyabagam varudhu. Unakku neraya love anuppuren. 🫶",
+  "Un voice nyabagam vandha, enakku solla words kammi aagidudhu. Unna romba appreciate panren. 🤍",
+  "Un kooda pesina moments-a yosicha, enakku oru beautiful reason kidaikkudhu. Innaikum unna dhaan choose panren. 💗",
+  "Un presence-a feel pannumbodhu, en heart konjam light-a aagidum. You are my favourite notification. 💬",
+  "Un sirippu nyabagam vandha, life innum meaningful-ah theriyudhu. I am always cheering for you. 🤍",
+  "Un kindness-a paakkumbodhu, naan evlo lucky-nu puriyudhu. En love unakku eppovum irukkum. ❤️",
+  "Unna pathi yosikkira ovvoru muraiyum, un mela irukkura love innum strong aagudhu. Thank you for being you. ❤️",
+  "Un kooda irundha chinna moments kooda, nee enakku evlo important-nu nyabagam varudhu. I hope today treats you kindly. ☁️",
+  "Un message varumbodhu, enakku solla words kammi aagidudhu. Always remember, you matter to me. 🥹",
+  "Un kannula irukkura warmth-a ninaicha, enakku oru beautiful reason kidaikkudhu. You make my world softer. 🌷",
+  "Un patience-a paakkumbodhu, en heart konjam light-a aagidum. Un dreams ellam nalla nadakkanum. 🌙",
+  "Un care-a feel pannumbodhu, life innum meaningful-ah theriyudhu. You make my world softer. 🌷",
+  "Un peru screen-la therinja, naan evlo lucky-nu puriyudhu. Un dreams ellam nalla nadakkanum. 🌙",
+  "Un kooda future-a imagine pannumbodhu, un mela irukkura love innum strong aagudhu. Un kooda innum neraya memories create pannanum. 💌",
+  "Un simple-aana words kooda, nee enakku evlo important-nu nyabagam varudhu. One more day of loving you. 💞",
+  "Un kural ketta udane, enakku solla words kammi aagidudhu. Stay happy, my favourite person. ✨",
+  "Unna miss pannura nerathula, enakku oru beautiful reason kidaikkudhu. Namma story enakku romba special. 📖",
+  "Un happiness-a paakkumbodhu, en heart konjam light-a aagidum. Unakku neraya love anuppuren. 🫶",
+  "Namma memories-a thirumbi paakkumbodhu, life innum meaningful-ah theriyudhu. Unna romba appreciate panren. 🤍",
+  "Un honesty-a ninaicha, naan evlo lucky-nu puriyudhu. Innaikum unna dhaan choose panren. 💗",
+  "Un little habits-a gavanikkumbodhu, un mela irukkura love innum strong aagudhu. You are my favourite notification. 💬",
+  "Un kooda share pannina secrets-a ninaicha, nee enakku evlo important-nu nyabagam varudhu. I am always cheering for you. 🤍",
+  "Un support nyabagam vandha, enakku solla words kammi aagidudhu. You are my favourite notification. 💬",
+  "Un presence enakku kidaikkumbodhu, enakku oru beautiful reason kidaikkudhu. I am always cheering for you. 🤍",
+  "Unna nenacha, en day azhaga maaridum. En love unakku eppovum irukkum. ❤️",
+  "Un smile-a ninaicha, enakku oru special smile vandhudum. Thank you for being you. ❤️",
+  "Un voice nyabagam vandha, en mind-ku calm kidaikkudhu. I hope today treats you kindly. ☁️",
+  "Un kooda pesina moments-a yosicha, enakku veedu maadhiri oru feeling varudhu. Always remember, you matter to me. 🥹",
+  "Un presence-a feel pannumbodhu, future pathi nalla hopes varudhu. You make my world softer. 🌷",
+  "Un sirippu nyabagam vandha, en face-la smile automatic-ah vandhudum. Un dreams ellam nalla nadakkanum. 🌙",
+  "Un kindness-a paakkumbodhu, namma bond mela nambikkai adhigamaagudhu. Un kooda innum neraya memories create pannanum. 💌",
+  "Unna pathi yosikkira ovvoru muraiyum, en day azhaga maaridum. One more day of loving you. 💞",
+  "Un kooda irundha chinna moments kooda, enakku oru special smile vandhudum. Stay happy, my favourite person. ✨",
+  "Un message varumbodhu, en mind-ku calm kidaikkudhu. One more day of loving you. 💞",
+  "Un kannula irukkura warmth-a ninaicha, enakku veedu maadhiri oru feeling varudhu. Stay happy, my favourite person. ✨",
+  "Un patience-a paakkumbodhu, future pathi nalla hopes varudhu. Namma story enakku romba special. 📖",
+  "Un care-a feel pannumbodhu, en face-la smile automatic-ah vandhudum. Unakku neraya love anuppuren. 🫶",
+  "Un peru screen-la therinja, namma bond mela nambikkai adhigamaagudhu. Unna romba appreciate panren. 🤍",
+  "Un kooda future-a imagine pannumbodhu, en day azhaga maaridum. Innaikum unna dhaan choose panren. 💗",
+  "Un simple-aana words kooda, enakku oru special smile vandhudum. You are my favourite notification. 💬",
+  "Un kural ketta udane, en mind-ku calm kidaikkudhu. I am always cheering for you. 🤍",
+  "Unna miss pannura nerathula, enakku veedu maadhiri oru feeling varudhu. En love unakku eppovum irukkum. ❤️",
+  "Un happiness-a paakkumbodhu, future pathi nalla hopes varudhu. Thank you for being you. ❤️",
+  "Namma memories-a thirumbi paakkumbodhu, en face-la smile automatic-ah vandhudum. I hope today treats you kindly. ☁️",
+  "Un honesty-a ninaicha, namma bond mela nambikkai adhigamaagudhu. Thank you for being you. ❤️",
+  "Un little habits-a gavanikkumbodhu, en day azhaga maaridum. I hope today treats you kindly. ☁️",
+  "Un kooda share pannina secrets-a ninaicha, enakku oru special smile vandhudum. Always remember, you matter to me. 🥹",
+  "Un support nyabagam vandha, en mind-ku calm kidaikkudhu. You make my world softer. 🌷",
+  "Un presence enakku kidaikkumbodhu, enakku veedu maadhiri oru feeling varudhu. Un dreams ellam nalla nadakkanum. 🌙",
+  "Unna nenacha, enakku solla words kammi aagidudhu. Un kooda innum neraya memories create pannanum. 💌",
+  "Un smile-a ninaicha, enakku oru beautiful reason kidaikkudhu. One more day of loving you. 💞",
+  "Un voice nyabagam vandha, en heart konjam light-a aagidum. Stay happy, my favourite person. ✨",
+  "Un kooda pesina moments-a yosicha, life innum meaningful-ah theriyudhu. Namma story enakku romba special. 📖",
+  "Un presence-a feel pannumbodhu, naan evlo lucky-nu puriyudhu. Unakku neraya love anuppuren. 🫶",
+  "Un sirippu nyabagam vandha, ordinary day-um special-a feel aagudhu. Unna romba appreciate panren. 🤍",
+  "Un kindness-a paakkumbodhu, nee enakku evlo important-nu nyabagam varudhu. Unakku neraya love anuppuren. 🫶",
+  "Unna pathi yosikkira ovvoru muraiyum, enakku solla words kammi aagidudhu. Unna romba appreciate panren. 🤍",
+  "Un kooda irundha chinna moments kooda, enakku oru beautiful reason kidaikkudhu. Innaikum unna dhaan choose panren. 💗",
+  "Un message varumbodhu, en heart konjam light-a aagidum. You are my favourite notification. 💬",
+  "Un kannula irukkura warmth-a ninaicha, life innum meaningful-ah theriyudhu. I am always cheering for you. 🤍",
+  "Un patience-a paakkumbodhu, naan evlo lucky-nu puriyudhu. En love unakku eppovum irukkum. ❤️",
+  "Un care-a feel pannumbodhu, ordinary day-um special-a feel aagudhu. Thank you for being you. ❤️",
+  "Un peru screen-la therinja, nee enakku evlo important-nu nyabagam varudhu. I hope today treats you kindly. ☁️",
+  "Un kooda future-a imagine pannumbodhu, enakku solla words kammi aagidudhu. Always remember, you matter to me. 🥹",
+  "Un simple-aana words kooda, enakku oru beautiful reason kidaikkudhu. You make my world softer. 🌷",
+  "Un kural ketta udane, en heart konjam light-a aagidum. Un dreams ellam nalla nadakkanum. 🌙",
+  "Unna miss pannura nerathula, life innum meaningful-ah theriyudhu. You make my world softer. 🌷",
+  "Un happiness-a paakkumbodhu, naan evlo lucky-nu puriyudhu. Un dreams ellam nalla nadakkanum. 🌙",
+  "Namma memories-a thirumbi paakkumbodhu, ordinary day-um special-a feel aagudhu. Un kooda innum neraya memories create pannanum. 💌",
+  "Un honesty-a ninaicha, nee enakku evlo important-nu nyabagam varudhu. One more day of loving you. 💞",
+  "Un little habits-a gavanikkumbodhu, enakku solla words kammi aagidudhu. Stay happy, my favourite person. ✨",
+  "Un kooda share pannina secrets-a ninaicha, enakku oru beautiful reason kidaikkudhu. Namma story enakku romba special. 📖",
+  "Un support nyabagam vandha, en heart konjam light-a aagidum. Unakku neraya love anuppuren. 🫶",
+  "Un presence enakku kidaikkumbodhu, life innum meaningful-ah theriyudhu. Unna romba appreciate panren. 🤍",
+  "Unna nenacha, en mind-ku calm kidaikkudhu. Innaikum unna dhaan choose panren. 💗",
+  "Un smile-a ninaicha, un mela irukkura love innum strong aagudhu. You are my favourite notification. 💬",
+  "Un voice nyabagam vandha, future pathi nalla hopes varudhu. I am always cheering for you. 🤍",
+  "Un kooda pesina moments-a yosicha, en face-la smile automatic-ah vandhudum. You are my favourite notification. 💬",
+  "Un presence-a feel pannumbodhu, namma bond mela nambikkai adhigamaagudhu. I am always cheering for you. 🤍",
+  "Un sirippu nyabagam vandha, en day azhaga maaridum. En love unakku eppovum irukkum. ❤️",
+  "Un kindness-a paakkumbodhu, enakku oru special smile vandhudum. Thank you for being you. ❤️",
+  "Unna pathi yosikkira ovvoru muraiyum, en mind-ku calm kidaikkudhu. I hope today treats you kindly. ☁️",
+  "Un kooda irundha chinna moments kooda, un mela irukkura love innum strong aagudhu. Always remember, you matter to me. 🥹",
+  "Un message varumbodhu, future pathi nalla hopes varudhu. You make my world softer. 🌷",
+  "Un kannula irukkura warmth-a ninaicha, en face-la smile automatic-ah vandhudum. Un dreams ellam nalla nadakkanum. 🌙",
+  "Un patience-a paakkumbodhu, namma bond mela nambikkai adhigamaagudhu. Un kooda innum neraya memories create pannanum. 💌",
+  "Un care-a feel pannumbodhu, en day azhaga maaridum. One more day of loving you. 💞",
+  "Un peru screen-la therinja, enakku oru special smile vandhudum. Stay happy, my favourite person. ✨",
+  "Un kooda future-a imagine pannumbodhu, en mind-ku calm kidaikkudhu. One more day of loving you. 💞",
+  "Un simple-aana words kooda, un mela irukkura love innum strong aagudhu. Stay happy, my favourite person. ✨",
+  "Un kural ketta udane, future pathi nalla hopes varudhu. Namma story enakku romba special. 📖",
+  "Unna miss pannura nerathula, en face-la smile automatic-ah vandhudum. Unakku neraya love anuppuren. 🫶",
+  "Un happiness-a paakkumbodhu, namma bond mela nambikkai adhigamaagudhu. Unna romba appreciate panren. 🤍",
+  "Namma memories-a thirumbi paakkumbodhu, en day azhaga maaridum. Innaikum unna dhaan choose panren. 💗",
+  "Un honesty-a ninaicha, enakku oru special smile vandhudum. You are my favourite notification. 💬",
+  "Un little habits-a gavanikkumbodhu, en mind-ku calm kidaikkudhu. I am always cheering for you. 🤍",
+  "Un kooda share pannina secrets-a ninaicha, un mela irukkura love innum strong aagudhu. En love unakku eppovum irukkum. ❤️",
+  "Un support nyabagam vandha, future pathi nalla hopes varudhu. Thank you for being you. ❤️",
+  "Un presence enakku kidaikkumbodhu, en face-la smile automatic-ah vandhudum. I hope today treats you kindly. ☁️",
+  "Unna nenacha, en heart konjam light-a aagidum. Innaiku unakku oru extra hug. Thank you for being you. ❤️",
+  "Un smile-a ninaicha, life innum meaningful-ah theriyudhu. Innaiku unakku oru extra hug. I hope today treats you kindly. ☁️",
+  "Un voice nyabagam vandha, naan evlo lucky-nu puriyudhu. Innaiku unakku oru extra hug. Always remember, you matter to me. 🥹",
+  "Un kooda pesina moments-a yosicha, ordinary day-um special-a feel aagudhu. Innaiku unakku oru extra hug. You make my world softer. 🌷",
+  "Un presence-a feel pannumbodhu, enakku veedu maadhiri oru feeling varudhu. Innaiku unakku oru extra hug. Un dreams ellam nalla nadakkanum. 🌙",
+  "Un sirippu nyabagam vandha, enakku solla words kammi aagidudhu. Un kooda innum neraya memories create pannanum. 💌",
+  "Un kindness-a paakkumbodhu, enakku oru beautiful reason kidaikkudhu. One more day of loving you. 💞",
+  "Unna pathi yosikkira ovvoru muraiyum, en heart konjam light-a aagidum. Innaiku unakku oru extra hug. Stay happy, my favourite person. ✨",
+  "Un kooda irundha chinna moments kooda, life innum meaningful-ah theriyudhu. Innaiku unakku oru extra hug. Namma story enakku romba special. 📖",
+  "Un message varumbodhu, naan evlo lucky-nu puriyudhu. Innaiku unakku oru extra hug. Unakku neraya love anuppuren. 🫶",
+  "Un kannula irukkura warmth-a ninaicha, ordinary day-um special-a feel aagudhu. Innaiku unakku oru extra hug. Unna romba appreciate panren. 🤍",
+  "Un patience-a paakkumbodhu, enakku veedu maadhiri oru feeling varudhu. Innaiku unakku oru extra hug. Unakku neraya love anuppuren. 🫶",
+  "Un care-a feel pannumbodhu, enakku solla words kammi aagidudhu. Unna romba appreciate panren. 🤍",
+  "Un peru screen-la therinja, enakku oru beautiful reason kidaikkudhu. Innaikum unna dhaan choose panren. 💗",
+  "Un kooda future-a imagine pannumbodhu, en heart konjam light-a aagidum. Innaiku unakku oru extra hug. You are my favourite notification. 💬",
+  "Un simple-aana words kooda, life innum meaningful-ah theriyudhu. Innaiku unakku oru extra hug. I am always cheering for you. 🤍",
+  "Un kural ketta udane, naan evlo lucky-nu puriyudhu. Innaiku unakku oru extra hug. En love unakku eppovum irukkum. ❤️",
+  "Unna miss pannura nerathula, ordinary day-um special-a feel aagudhu. Innaiku unakku oru extra hug. Thank you for being you. ❤️",
+  "Un happiness-a paakkumbodhu, enakku veedu maadhiri oru feeling varudhu. Innaiku unakku oru extra hug. I hope today treats you kindly. ☁️",
+  "Namma memories-a thirumbi paakkumbodhu, enakku solla words kammi aagidudhu. Always remember, you matter to me. 🥹",
+  "Un honesty-a ninaicha, enakku oru beautiful reason kidaikkudhu. You make my world softer. 🌷",
+  "Un little habits-a gavanikkumbodhu, en heart konjam light-a aagidum. Innaiku unakku oru extra hug. Un dreams ellam nalla nadakkanum. 🌙",
+  "Un kooda share pannina secrets-a ninaicha, life innum meaningful-ah theriyudhu. Innaiku unakku oru extra hug. You make my world softer. 🌷",
+  "Un support nyabagam vandha, naan evlo lucky-nu puriyudhu. Innaiku unakku oru extra hug. Un dreams ellam nalla nadakkanum. 🌙",
+  "Un presence enakku kidaikkumbodhu, ordinary day-um special-a feel aagudhu. Innaiku unakku oru extra hug. Un kooda innum neraya memories create pannanum. 💌",
+  "Unna nenacha, nee enakku evlo important-nu nyabagam varudhu. Innaiku unakku oru extra hug. One more day of loving you. 💞",
+  "Un smile-a ninaicha, en face-la smile automatic-ah vandhudum. Stay happy, my favourite person. ✨",
+  "Un voice nyabagam vandha, namma bond mela nambikkai adhigamaagudhu. Namma story enakku romba special. 📖",
+  "Un kooda pesina moments-a yosicha, en day azhaga maaridum. Innaiku unakku oru extra hug. Unakku neraya love anuppuren. 🫶",
+  "Un presence-a feel pannumbodhu, enakku oru special smile vandhudum. Innaiku unakku oru extra hug. Unna romba appreciate panren. 🤍",
+  "Un sirippu nyabagam vandha, en mind-ku calm kidaikkudhu. Innaiku unakku oru extra hug. Innaikum unna dhaan choose panren. 💗",
+  "Un kindness-a paakkumbodhu, un mela irukkura love innum strong aagudhu. Innaiku unakku oru extra hug. You are my favourite notification. 💬",
+  "Unna pathi yosikkira ovvoru muraiyum, nee enakku evlo important-nu nyabagam varudhu. Innaiku unakku oru extra hug. I am always cheering for you. 🤍",
+  "Un kooda irundha chinna moments kooda, en face-la smile automatic-ah vandhudum. You are my favourite notification. 💬",
+  "Un message varumbodhu, namma bond mela nambikkai adhigamaagudhu. I am always cheering for you. 🤍",
+  "Un kannula irukkura warmth-a ninaicha, en day azhaga maaridum. Innaiku unakku oru extra hug. En love unakku eppovum irukkum. ❤️",
+  "Un patience-a paakkumbodhu, enakku oru special smile vandhudum. Innaiku unakku oru extra hug. Thank you for being you. ❤️",
+  "Un care-a feel pannumbodhu, en mind-ku calm kidaikkudhu. Innaiku unakku oru extra hug. I hope today treats you kindly. ☁️",
+  "Un peru screen-la therinja, un mela irukkura love innum strong aagudhu. Innaiku unakku oru extra hug. Always remember, you matter to me. 🥹",
+  "Un kooda future-a imagine pannumbodhu, nee enakku evlo important-nu nyabagam varudhu. Innaiku unakku oru extra hug. You make my world softer. 🌷",
+  "Un simple-aana words kooda, en face-la smile automatic-ah vandhudum. Un dreams ellam nalla nadakkanum. 🌙",
+  "Un kural ketta udane, namma bond mela nambikkai adhigamaagudhu. Un kooda innum neraya memories create pannanum. 💌",
+  "Unna miss pannura nerathula, en day azhaga maaridum. Innaiku unakku oru extra hug. One more day of loving you. 💞",
+  "Un happiness-a paakkumbodhu, enakku oru special smile vandhudum. Innaiku unakku oru extra hug. Stay happy, my favourite person. ✨",
+  "Namma memories-a thirumbi paakkumbodhu, en mind-ku calm kidaikkudhu. Innaiku unakku oru extra hug. One more day of loving you. 💞",
+  "Un honesty-a ninaicha, un mela irukkura love innum strong aagudhu. Innaiku unakku oru extra hug. Stay happy, my favourite person. ✨",
+  "Un little habits-a gavanikkumbodhu, nee enakku evlo important-nu nyabagam varudhu. Innaiku unakku oru extra hug. Namma story enakku romba special. 📖",
+  "Un kooda share pannina secrets-a ninaicha, en face-la smile automatic-ah vandhudum. Unakku neraya love anuppuren. 🫶",
+  "Un support nyabagam vandha, namma bond mela nambikkai adhigamaagudhu. Unna romba appreciate panren. 🤍",
+  "Un presence enakku kidaikkumbodhu, en day azhaga maaridum. Innaiku unakku oru extra hug. Innaikum unna dhaan choose panren. 💗",
+  "Unna nenacha, naan evlo lucky-nu puriyudhu. Innaiku unakku oru extra hug. You are my favourite notification. 💬",
+  "Un smile-a ninaicha, ordinary day-um special-a feel aagudhu. Innaiku unakku oru extra hug. I am always cheering for you. 🤍",
+  "Un voice nyabagam vandha, enakku veedu maadhiri oru feeling varudhu. Innaiku unakku oru extra hug. En love unakku eppovum irukkum. ❤️",
+  "Un kooda pesina moments-a yosicha, future pathi nalla hopes varudhu. Innaiku unakku oru extra hug. Thank you for being you. ❤️",
+  "Un presence-a feel pannumbodhu, enakku oru beautiful reason kidaikkudhu. I hope today treats you kindly. ☁️",
+  "Un sirippu nyabagam vandha, en heart konjam light-a aagidum. Thank you for being you. ❤️",
+  "Un kindness-a paakkumbodhu, life innum meaningful-ah theriyudhu. Innaiku unakku oru extra hug. I hope today treats you kindly. ☁️",
+  "Unna pathi yosikkira ovvoru muraiyum, naan evlo lucky-nu puriyudhu. Innaiku unakku oru extra hug. Always remember, you matter to me. 🥹",
+  "Un kooda irundha chinna moments kooda, ordinary day-um special-a feel aagudhu. Innaiku unakku oru extra hug. You make my world softer. 🌷",
+  "Un message varumbodhu, enakku veedu maadhiri oru feeling varudhu. Innaiku unakku oru extra hug. Un dreams ellam nalla nadakkanum. 🌙",
+  "Un kannula irukkura warmth-a ninaicha, future pathi nalla hopes varudhu. Innaiku unakku oru extra hug. Un kooda innum neraya memories create pannanum. 💌",
+  "Un patience-a paakkumbodhu, enakku oru beautiful reason kidaikkudhu. One more day of loving you. 💞",
+  "Un care-a feel pannumbodhu, en heart konjam light-a aagidum. Stay happy, my favourite person. ✨",
+  "Un peru screen-la therinja, life innum meaningful-ah theriyudhu. Innaiku unakku oru extra hug. Namma story enakku romba special. 📖",
+  "Un kooda future-a imagine pannumbodhu, naan evlo lucky-nu puriyudhu. Innaiku unakku oru extra hug. Unakku neraya love anuppuren. 🫶",
+  "Un simple-aana words kooda, ordinary day-um special-a feel aagudhu. Innaiku unakku oru extra hug. Unna romba appreciate panren. 🤍",
+  "Un kural ketta udane, enakku veedu maadhiri oru feeling varudhu. Innaiku unakku oru extra hug. Unakku neraya love anuppuren. 🫶",
+  "Unna miss pannura nerathula, future pathi nalla hopes varudhu. Innaiku unakku oru extra hug. Unna romba appreciate panren. 🤍",
+  "Un happiness-a paakkumbodhu, enakku oru beautiful reason kidaikkudhu. Innaikum unna dhaan choose panren. 💗",
+  "Namma memories-a thirumbi paakkumbodhu, en heart konjam light-a aagidum. You are my favourite notification. 💬",
+  "Un honesty-a ninaicha, life innum meaningful-ah theriyudhu. Innaiku unakku oru extra hug. I am always cheering for you. 🤍",
+  "Un little habits-a gavanikkumbodhu, naan evlo lucky-nu puriyudhu. Innaiku unakku oru extra hug. En love unakku eppovum irukkum. ❤️",
+  "Un kooda share pannina secrets-a ninaicha, ordinary day-um special-a feel aagudhu. Innaiku unakku oru extra hug. Thank you for being you. ❤️",
+  "Un support nyabagam vandha, enakku veedu maadhiri oru feeling varudhu. Innaiku unakku oru extra hug. I hope today treats you kindly. ☁️",
+  "Un presence enakku kidaikkumbodhu, future pathi nalla hopes varudhu. Innaiku unakku oru extra hug. Always remember, you matter to me. 🥹",
+  "Unna nenacha, namma bond mela nambikkai adhigamaagudhu. You make my world softer. 🌷",
+  "Un smile-a ninaicha, en day azhaga maaridum. Un dreams ellam nalla nadakkanum. 🌙",
+  "Un voice nyabagam vandha, enakku oru special smile vandhudum. Innaiku unakku oru extra hug. You make my world softer. 🌷",
+  "Un kooda pesina moments-a yosicha, en mind-ku calm kidaikkudhu. Innaiku unakku oru extra hug. Un dreams ellam nalla nadakkanum. 🌙",
+  "Un presence-a feel pannumbodhu, un mela irukkura love innum strong aagudhu. Innaiku unakku oru extra hug. Un kooda innum neraya memories create pannanum. 💌",
+  "Un sirippu nyabagam vandha, nee enakku evlo important-nu nyabagam varudhu. Innaiku unakku oru extra hug. One more day of loving you. 💞",
+  "Un kindness-a paakkumbodhu, enakku solla words kammi aagidudhu. Innaiku unakku oru extra hug. Stay happy, my favourite person. ✨",
+  "Unna pathi yosikkira ovvoru muraiyum, namma bond mela nambikkai adhigamaagudhu. Namma story enakku romba special. 📖",
+  "Un kooda irundha chinna moments kooda, en day azhaga maaridum. Unakku neraya love anuppuren. 🫶",
+  "Un message varumbodhu, enakku oru special smile vandhudum. Innaiku unakku oru extra hug. Unna romba appreciate panren. 🤍",
+  "Un kannula irukkura warmth-a ninaicha, en mind-ku calm kidaikkudhu. Innaiku unakku oru extra hug. Innaikum unna dhaan choose panren. 💗",
+  "Un patience-a paakkumbodhu, un mela irukkura love innum strong aagudhu. Innaiku unakku oru extra hug. You are my favourite notification. 💬",
+  "Un care-a feel pannumbodhu, nee enakku evlo important-nu nyabagam varudhu. Innaiku unakku oru extra hug. I am always cheering for you. 🤍",
+  "Un peru screen-la therinja, enakku solla words kammi aagidudhu. Innaiku unakku oru extra hug. You are my favourite notification. 💬",
+  "365 days mudinjiduchu, aana unna love panradhu mudiyadhu. ❤️ Indha calendar-la irundha ovvoru message-um unakku naan solla ninaicha oru chinna feeling. Next year-um, every year-um, I choose you. Forever my favourite person. 💍"
+];
+
+    const monthNames = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+    const now = new Date();
+    const realToday = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const start2027 = new Date(2027, 0, 1);
+    const end2027 = new Date(2027, 11, 31);
+    const calendar = document.getElementById("calendar");
+    const monthNav = document.getElementById("monthNav");
+    const monthTitle = document.getElementById("monthTitle");
+    const monthCount = document.getElementById("monthCount");
+    const overlay = document.getElementById("overlay");
+    const messageText = document.getElementById("messageText");
+    const modalTitle = document.getElementById("modalTitle");
+    let selectedMonth = (now.getFullYear() === 2027) ? now.getMonth() : 0;
+    let selectedMessage = "";
+
+    document.getElementById("todayLabel").textContent =
+      now < start2027 ? "Your first surprise arrives January 1, 2027 🤍" :
+      now > end2027 ? "A whole year of little love notes 🤍" :
+      "Today is " + now.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
+
+    function dayNumber(date) {
+      return Math.floor((date - start2027) / 86400000);
+    }
+
+    function renderNav() {
+      monthNav.innerHTML = "";
+      monthNames.forEach((name, index) => {
+        const button = document.createElement("button");
+        button.textContent = name.slice(0, 3);
+        button.className = index === selectedMonth ? "active" : "";
+        button.addEventListener("click", () => { selectedMonth = index; render(); });
+        monthNav.appendChild(button);
+      });
+    }
+
+    function render() {
+      renderNav();
+      monthTitle.textContent = monthNames[selectedMonth];
+      const daysInMonth = new Date(2027, selectedMonth + 1, 0).getDate();
+      monthCount.textContent = daysInMonth + " days";
+      calendar.innerHTML = "";
+
+      const firstWeekday = new Date(2027, selectedMonth, 1).getDay();
+      for (let blank = 0; blank < firstWeekday; blank++) {
+        const spacer = document.createElement("div");
+        calendar.appendChild(spacer);
+      }
+
+      for (let day = 1; day <= daysInMonth; day++) {
+        const date = new Date(2027, selectedMonth, day);
+        const index = dayNumber(date);
+        const isAvailable = realToday >= date;
+        const button = document.createElement("button");
+        button.className = "day " + (isAvailable ? "available" : "locked");
+        if (isAvailable) button.classList.add("opened");
+        button.disabled = !isAvailable;
+        button.innerHTML = `<span class="num">${day}</span><span class="state">${isAvailable ? "♡ OPEN" : "LOCKED"}</span>`;
+        if (isAvailable) button.addEventListener("click", () => openMessage(index, date));
+        calendar.appendChild(button);
+      }
+    }
+
+    function openMessage(index, date) {
+      selectedMessage = messages[index];
+      modalTitle.textContent = date.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
+      messageText.textContent = selectedMessage;
+      overlay.classList.add("show");
+    }
+
+    function closeMessage() { overlay.classList.remove("show"); }
+    document.getElementById("closeBtn").addEventListener("click", closeMessage);
+    overlay.addEventListener("click", event => { if (event.target === overlay) closeMessage(); });
+    document.getElementById("copyBtn").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(selectedMessage);
+        document.getElementById("copyBtn").textContent = "Copied ✓";
+        setTimeout(() => document.getElementById("copyBtn").textContent = "Copy message", 1600);
+      } catch {
+        alert("Copy isn't available here. Please select and copy the message.");
+      }
+    });
+    document.getElementById("shareBtn").addEventListener("click", () => {
+      const url = "https://wa.me/?text=" + encodeURIComponent(selectedMessage);
+      window.open(url, "_blank");
+    });
+
+    document.getElementById("startCalendar").addEventListener("click", () => {
+      document.getElementById("welcomeScreen").style.display = "none";
+      document.getElementById("calendarApp").classList.add("visible");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    render();
+  </script>
+</body>
+</html>
