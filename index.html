@@ -3,48 +3,76 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>For Prajin ❤️</title>
+<title>Our Little World ❤️</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
 *{box-sizing:border-box}
+
 body{
  margin:0;
  font-family:Georgia,serif;
  background:#F3F0E7;
  color:#41483D;
- text-align:center
+ text-align:center;
 }
-header{padding:25px 15px}
-h1{color:#536653}
+
 button{
  border:0;
  border-radius:22px;
  padding:11px 18px;
  background:#667B63;
- color:#fff;
+ color:white;
  font-size:15px;
  cursor:pointer;
- margin:5px
+ margin:5px;
 }
-button:disabled{opacity:.45}
+
+button:disabled{opacity:.45;cursor:not-allowed}
+button.secondary{background:#DCDCCF;color:#41483D}
+button.danger{background:#9A665E}
+
+h1,h2,h3{color:#536653}
+
 .page{max-width:850px;margin:auto;padding:15px}
 #calendarApp{display:none}
+
+#home{
+ min-height:100vh;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ padding:20px;
+}
+
+.home-card{
+ width:100%;
+ max-width:440px;
+ background:#FAF9F4;
+ padding:22px;
+ border-radius:24px;
+ border:1px solid #E2E0D4;
+ box-shadow:0 5px 25px #77786620;
+}
+
 .photo{
  width:min(90%,340px);
-height:auto;
-max-height:450px;
-object-fit:contain;
-border-radius:22px;
-box-shadow:0 5px 18px #77786633;
+ height:auto;
+ max-height:450px;
+ object-fit:contain;
+ border-radius:22px;
+ box-shadow:0 5px 18px #77786633;
 }
+
 .panel{
  background:#FAF9F4;
  padding:18px;
  border-radius:18px;
  margin:18px auto;
+ border:1px solid #E2E0D4;
  box-shadow:0 3px 14px #77786618;
- border:1px solid #E2E0D4
 }
+
 input,textarea{
  width:100%;
  padding:12px;
@@ -53,230 +81,412 @@ input,textarea{
  border-radius:10px;
  font-size:15px;
  background:#fffefa;
- color:#41483D
+ color:#41483D;
 }
-textarea{min-height:120px;resize:vertical}
+
+textarea{min-height:125px;resize:vertical}
+
 .monthbar{
  display:flex;
  align-items:center;
  justify-content:space-between;
- gap:8px
+ gap:8px;
 }
-.monthbar h2{font-size:22px;color:#536653}
+
+.monthbar h2{font-size:21px}
+
 .calendar{
  display:grid;
  grid-template-columns:repeat(7,1fr);
- gap:6px
+ gap:6px;
 }
+
 .dayname{
  font-weight:bold;
  padding:8px 0;
  font-size:13px;
- color:#71816C
+ color:#71816C;
 }
+
 .day{
  background:#FAF9F4;
  border:1px solid #DDE1D5;
  border-radius:10px;
  min-height:62px;
  padding:8px 2px;
- color:#41483D
+ color:#41483D;
+ position:relative;
 }
+
+.day.selected{
+ outline:2px solid #667B63;
+ background:#E5EADD;
+}
+
 .day.has-note{
  background:#E2E9DC;
- border-color:#91A28A
+ border-color:#91A28A;
 }
+
+.day.has-song:after{
+ content:"♪";
+ position:absolute;
+ bottom:3px;
+ right:7px;
+ color:#667B63;
+}
+
 .day.birthday{
  background:#E9DFC5;
- border:2px solid #B39A67
+ border:2px solid #B39A67;
 }
-.day:disabled{opacity:.45;cursor:not-allowed}
+
+.day:disabled{opacity:.4;cursor:not-allowed}
+
 .small{font-size:12px;color:#7D8274}
-#status{white-space:pre-wrap;font-size:14px}
-.hidden{display:none}
+.hidden{display:none!important}
+
+#status,#messageStatus,#songStatus{
+ white-space:pre-wrap;
+ font-size:13px;
+ color:#71816C;
+ overflow-wrap:anywhere;
+}
+
+#visitorMessage{
+ white-space:pre-wrap;
+ line-height:1.8;
+ overflow-wrap:anywhere;
+}
+
+.song-card{
+ background:#F0F1E8;
+ border-radius:14px;
+ padding:15px;
+ margin-top:12px;
+}
+
+.song-card h3{margin:5px}
+
+.section-title{
+ color:#536653;
+ margin-bottom:8px;
+}
+
+@media(max-width:480px){
+ .page{padding:10px}
+ .day{min-height:54px;font-size:14px}
+ .calendar{gap:4px}
+ .monthbar h2{font-size:18px}
+ .panel{padding:13px}
+}
 </style>
 </head>
+
 <body>
 
-<header>
-<h1>For Prajin ❤️</h1>
-<p>A little memory for every day of 2027</p>
-</header>
-
-<main class="page">
-
-<section id="welcome">
-<img class="photo" src="prajin-memory.jpg" alt="Our memory">
-<h2>Our Little Calendar ❤️</h2>
-<p>Every day has a place for a memory.</p>
-<button onclick="openCalendar()">Open Our Calendar ❤️</button>
+<section id="home">
+ <div class="home-card">
+  <img class="photo" src="prajin-memory.jpg" alt="Our memory">
+  <h1>Our Little World ❤️</h1>
+  <p>365 days, countless memories, one special person.</p>
+  <button onclick="openCalendar()">Open Our Calendar ❤️</button>
+ </div>
 </section>
 
-<section id="calendarApp">
-<div class="panel">
-<h2>Owner Login</h2>
-<p class="small">Login to write and save your own messages.</p>
-<input id="email" type="email" placeholder="Your email">
-<input id="password" type="password" placeholder="Password">
-<button onclick="login()">Login</button>
-<button onclick="logout()" id="logoutBtn" class="hidden">Logout</button>
-<p id="status"></p>
-</div>
+<main class="page" id="calendarApp">
 
-<div class="panel">
-<div class="monthbar">
-<button onclick="changeMonth(-1)">❮</button>
-<h2 id="monthTitle"></h2>
-<button onclick="changeMonth(1)">❯</button>
-</div>
-<div class="calendar" id="calendar"></div>
-<p class="small">🔒 Future dates unlock for visitors on that date.</p>
-</div>
+ <header>
+  <h1>Our 2027 Calendar 🌿</h1>
+  <p class="small">A little memory for every day.</p>
+  <button class="secondary" onclick="goHome()">← Home</button>
+ </header>
 
-<div class="panel" id="messagePanel">
-<h2 id="selectedDate">Choose a date ❤️</h2>
-<div id="visitorMessage"></div>
-<div id="editor" class="hidden">
-<textarea id="messageInput" placeholder="Write your own message here..."></textarea>
-<button onclick="saveMessage()">Save Message ❤️</button>
-</div>
-<div id="shareButtons" class="hidden">
-<button onclick="copyMessage()">Copy Message</button>
-<button onclick="shareWhatsApp()">Share on WhatsApp</button>
-</div>
-<p id="messageStatus"></p>
-</div>
-</section>
+ <section class="panel">
+  <h3>Owner Login 🔐</h3>
+  <p class="small">Login to add your messages and songs.</p>
+
+  <div id="loginFields">
+   <input id="email" type="email" placeholder="Your login email">
+   <input id="password" type="password" placeholder="Password">
+   <button onclick="login()">Login</button>
+  </div>
+
+  <div id="loggedIn" class="hidden">
+   <p>You're logged in ❤️</p>
+   <button class="secondary" onclick="logout()">Logout</button>
+  </div>
+
+  <p id="status">Connecting...</p>
+ </section>
+
+ <section class="panel">
+  <div class="monthbar">
+   <button class="secondary" onclick="changeMonth(-1)">❮</button>
+   <h2 id="monthTitle"></h2>
+   <button class="secondary" onclick="changeMonth(1)">❯</button>
+  </div>
+
+  <div class="calendar" id="calendar"></div>
+  <p class="small">🌿 Future dates unlock on their day.</p>
+ </section>
+
+ <section class="panel">
+  <h2 id="selectedDate">Choose a date ❤️</h2>
+
+  <h3 class="section-title">💌 A little message for you</h3>
+  <div id="visitorMessage">Select a date to see its message.</div>
+
+  <div id="editor" class="hidden">
+   <textarea id="messageInput" placeholder="Write your own message here..."></textarea>
+   <button onclick="saveMessage()">Save Message ❤️</button>
+  </div>
+
+  <p id="messageStatus"></p>
+ </section>
+
+ <section class="panel">
+  <h2 class="section-title">🎧 A Song for You</h2>
+
+  <div id="songDisplay">
+   <p class="small">Choose a date to see its song.</p>
+  </div>
+
+  <div id="songEditor" class="hidden">
+   <input id="songName" placeholder="Song name">
+   <input id="songArtist" placeholder="Singer name">
+   <input id="songUrl" placeholder="YouTube or Spotify link">
+   <input id="songNote" placeholder="A little note for this song">
+
+   <button onclick="saveSong()">Save Song 🎵</button>
+   <button class="danger" onclick="deleteSong()">Delete Song</button>
+  </div>
+
+  <p id="songStatus"></p>
+ </section>
+
 </main>
 
 <script>
-/* Add your Supabase Project URL and Publishable key below */
+
+/* ----------------------------------
+   SUPABASE SETTINGS
+---------------------------------- */
+
 const SUPABASE_URL = "https://dmnryyngzctrtkuebtbx.supabase.co";
 const SUPABASE_KEY = "sb_publishable_0YOzV_uKLSMiRjpVuPSUJw_7CGvWb-X";
 
 let db = null;
 let isAdmin = false;
 let messages = {};
+let songs = {};
 let selectedDate = "";
 let currentMonth = 0;
 let currentYear = 2027;
 
 const monthNames = [
-"January","February","March","April","May","June",
-"July","August","September","October","November","December"
+ "January","February","March","April",
+ "May","June","July","August",
+ "September","October","November","December"
 ];
 
+/* ----------------------------------
+   GENERAL FUNCTIONS
+---------------------------------- */
+
 function openCalendar(){
- document.getElementById("welcome").style.display="none";
+ document.getElementById("home").style.display="none";
  document.getElementById("calendarApp").style.display="block";
  renderCalendar();
 }
 
-function showStatus(message){
- document.getElementById("status").textContent=message;
+function goHome(){
+ document.getElementById("calendarApp").style.display="none";
+ document.getElementById("home").style.display="flex";
+}
+
+function showStatus(text){
+ document.getElementById("status").textContent=text;
 }
 
 function todayKey(){
- const parts=new Intl.DateTimeFormat("en-CA",{
-  timeZone:"Asia/Kolkata",year:"numeric",month:"2-digit",day:"2-digit"
+ return new Intl.DateTimeFormat("en-CA",{
+  timeZone:"Asia/Kolkata",
+  year:"numeric",
+  month:"2-digit",
+  day:"2-digit"
  }).format(new Date());
- return parts;
 }
+
+/* ----------------------------------
+   DATABASE CONNECTION
+---------------------------------- */
 
 function setupDatabase(){
  try{
-  if(window.supabase &&
-     SUPABASE_URL.startsWith("https://") &&
-     SUPABASE_KEY !== "YOUR_SUPABASE_PUBLISHABLE_KEY"){
-    db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-    loadMessages();
-    checkSession();
-  }else{
-    showStatus("Add your Supabase Project URL and Publishable key in the code.");
+  if(!window.supabase){
+   showStatus("Supabase library not loaded. Refresh the page.");
+   return;
   }
+
+  if(!SUPABASE_URL.startsWith("https://") ||
+     SUPABASE_KEY==="YOUR_SUPABASE_PUBLISHABLE_KEY"){
+   showStatus("Please add your Supabase URL and Publishable key.");
+   return;
+  }
+
+  db=window.supabase.createClient(
+   SUPABASE_URL,
+   SUPABASE_KEY
+  );
+
+  showStatus("Connected. Checking login...");
+
+  checkSession();
+  loadMessages();
+
+  db.auth.onAuthStateChange((event,session)=>{
+   setAdmin(!!session);
+  });
+
  }catch(error){
-  showStatus("Supabase error: "+error.message);
+  showStatus("Connection error: "+error.message);
  }
 }
 
+/* ----------------------------------
+   LOAD MESSAGES AND SONGS
+---------------------------------- */
+
 async function loadMessages(){
  if(!db) return;
- const {data,error}=await db.from("daily_messages")
-  .select("date_key,message");
+
+ const {data,error}=await db
+  .from("daily_messages")
+  .select("date_key,message,song_name,artist,song_url,song_note");
+
  if(error){
   showStatus("Load error: "+error.message);
   return;
  }
+
  messages={};
+ songs={};
+
  data.forEach(item=>{
-  messages[item.date_key]=item.message;
+  messages[item.date_key]=item.message || "";
+
+  songs[item.date_key]={
+   name:item.song_name || "",
+   artist:item.artist || "",
+   url:item.song_url || "",
+   note:item.song_note || ""
+  };
  });
+
  renderCalendar();
  showSelectedMessage();
+ showStatus(isAdmin ? "Owner logged in ❤️" : "Messages loaded.");
 }
+
+/* ----------------------------------
+   LOGIN AND LOGOUT
+---------------------------------- */
 
 async function checkSession(){
  if(!db) return;
+
  const {data,error}=await db.auth.getSession();
+
  if(error){
-  showStatus("Login check error: "+error.message);
+  showStatus("Session error: "+error.message);
   return;
  }
+
  setAdmin(!!data.session);
 }
 
 function setAdmin(value){
  isAdmin=value;
- document.getElementById("logoutBtn").classList.toggle("hidden",!value);
- document.getElementById("editor").classList.toggle("hidden",!value);
+
+ document.getElementById("loginFields")
+  .classList.toggle("hidden",value);
+
+ document.getElementById("loggedIn")
+  .classList.toggle("hidden",!value);
+
+ document.getElementById("editor")
+  .classList.toggle("hidden",!value);
+
+ document.getElementById("songEditor")
+  .classList.toggle("hidden",!value);
+
  renderCalendar();
  showSelectedMessage();
 }
 
 async function login(){
  if(!db){
-  showStatus("Supabase connection is not ready. Check the URL and key.");
+  showStatus("Database not connected.");
   return;
  }
+
  const email=document.getElementById("email").value.trim();
  const password=document.getElementById("password").value;
+
  if(!email || !password){
   showStatus("Enter your email and password.");
   return;
  }
+
  showStatus("Logging in...");
- const {data,error}=await db.auth.signInWithPassword({email,password});
+
+ const {data,error}=await db.auth.signInWithPassword({
+  email,
+  password
+ });
+
  if(error){
   showStatus("Login failed: "+error.message);
   return;
  }
+
  setAdmin(!!data.session);
- showStatus("Login successful ❤️");
  await loadMessages();
+ showStatus("Login successful ❤️");
 }
 
 async function logout(){
  if(!db) return;
+
  const {error}=await db.auth.signOut();
+
  if(error){
   showStatus("Logout error: "+error.message);
   return;
  }
+
  setAdmin(false);
  showStatus("Logged out.");
 }
 
+/* ----------------------------------
+   CALENDAR
+---------------------------------- */
+
 function renderCalendar(){
  const calendar=document.getElementById("calendar");
  if(!calendar) return;
+
  calendar.innerHTML="";
+
  document.getElementById("monthTitle").textContent=
   monthNames[currentMonth]+" "+currentYear;
 
- ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].forEach(day=>{
+ ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].forEach(name=>{
   const el=document.createElement("div");
   el.className="dayname";
-  el.textContent=day;
+  el.textContent=name;
   calendar.appendChild(el);
  });
 
@@ -288,98 +498,327 @@ function renderCalendar(){
  }
 
  for(let day=1;day<=totalDays;day++){
-  const key=currentYear+"-"+String(currentMonth+1).padStart(2,"0")+"-"+String(day).padStart(2,"0");
+
+  const key=currentYear+"-"+
+   String(currentMonth+1).padStart(2,"0")+"-"+
+   String(day).padStart(2,"0");
+
   const btn=document.createElement("button");
   btn.className="day";
   btn.textContent=day;
-  if(messages[key]) btn.classList.add("has-note");
+
+  if(key===selectedDate) btn.classList.add("selected");
+
   if(key==="2027-01-07") btn.classList.add("birthday");
+
+  if(messages[key] && messages[key].trim()){
+   btn.classList.add("has-note");
+  }
+
+  if(songs[key] && songs[key].name){
+   btn.classList.add("has-song");
+  }
 
   const locked=!isAdmin && key>todayKey();
   btn.disabled=locked;
-  if(locked) btn.title="This date is not unlocked yet.";
+
   btn.onclick=()=>selectDate(key);
+
   calendar.appendChild(btn);
  }
 }
 
 function changeMonth(amount){
  currentMonth+=amount;
- if(currentMonth<0){currentMonth=11;currentYear--;}
- if(currentMonth>11){currentMonth=0;currentYear++;}
- if(currentYear<2027){currentYear=2027;currentMonth=0;}
- if(currentYear>2027){currentYear=2027;currentMonth=11;}
+
+ if(currentMonth<0){
+  currentMonth=0;
+ }
+
+ if(currentMonth>11){
+  currentMonth=11;
+ }
+
  renderCalendar();
 }
+
+/* ----------------------------------
+   SELECT DATE
+---------------------------------- */
 
 function selectDate(key){
  selectedDate=key;
- showSelectedMessage();
-}
-
-function showSelectedMessage(){
- const heading=document.getElementById("selectedDate");
- const output=document.getElementById("visitorMessage");
- const editor=document.getElementById("editor");
- const share=document.getElementById("shareButtons");
- const input=document.getElementById("messageInput");
-
- if(!selectedDate){
-  heading.textContent="Choose a date ❤️";
-  output.textContent="";
-  share.classList.add("hidden");
-  return;
- }
-
- heading.textContent=selectedDate;
- const message=messages[selectedDate]||"";
- output.textContent=message || (isAdmin ? "Write your message below ❤️" : "No saved message for this date yet.");
-
- editor.classList.toggle("hidden",!isAdmin);
- input.value=message;
- share.classList.toggle("hidden",!message);
-}
-
-async function saveMessage(){
- if(!db || !isAdmin){
-  document.getElementById("messageStatus").textContent="Please login first.";
-  return;
- }
- if(!selectedDate){
-  document.getElementById("messageStatus").textContent="Choose a date first.";
-  return;
- }
- const message=document.getElementById("messageInput").value;
- document.getElementById("messageStatus").textContent="Saving...";
- const {error}=await db.from("daily_messages").upsert({
-  date_key:selectedDate,
-  message:message,
-  updated_at:new Date().toISOString()
- });
- if(error){
-  document.getElementById("messageStatus").textContent="Save failed: "+error.message;
-  return;
- }
- messages[selectedDate]=message;
- document.getElementById("messageStatus").textContent="Saved successfully ❤️";
  renderCalendar();
  showSelectedMessage();
 }
 
-function copyMessage(){
+/* ----------------------------------
+   DISPLAY MESSAGE AND SONG
+---------------------------------- */
+
+function showSelectedMessage(){
+
+ const heading=document.getElementById("selectedDate");
+ const output=document.getElementById("visitorMessage");
+ const editor=document.getElementById("editor");
+ const input=document.getElementById("messageInput");
+
+ const songDisplay=document.getElementById("songDisplay");
+ const songEditor=document.getElementById("songEditor");
+
+ if(!selectedDate){
+  heading.textContent="Choose a date ❤️";
+  output.textContent="Select a date to see its message.";
+  songDisplay.textContent="Choose a date to see its song.";
+  editor.classList.add("hidden");
+  songEditor.classList.add("hidden");
+  return;
+ }
+
+ const parts=selectedDate.split("-").map(Number);
+
+ const formatted=new Date(
+  parts[0],parts[1]-1,parts[2]
+ ).toLocaleDateString("en-US",{
+  weekday:"long",
+  day:"numeric",
+  month:"long",
+  year:"numeric"
+ });
+
+ heading.textContent=
+  (selectedDate==="2027-01-07" ? "🎂 " : "")+formatted;
+
  const message=messages[selectedDate]||"";
- if(message) navigator.clipboard.writeText(message)
-  .then(()=>document.getElementById("messageStatus").textContent="Copied ❤️")
-  .catch(()=>document.getElementById("messageStatus").textContent="Copy failed. Please copy the text manually.");
+
+ output.textContent=message ||
+  (isAdmin ? "Write your message below ❤️" :
+   "No saved message for this date yet.");
+
+ editor.classList.toggle("hidden",!isAdmin);
+ input.value=message;
+
+ /* SONG DISPLAY */
+
+ const song=songs[selectedDate]||{
+  name:"",
+  artist:"",
+  url:"",
+  note:""
+ };
+
+ document.getElementById("songName").value=song.name;
+ document.getElementById("songArtist").value=song.artist;
+ document.getElementById("songUrl").value=song.url;
+ document.getElementById("songNote").value=song.note;
+
+ songEditor.classList.toggle("hidden",!isAdmin);
+
+ songDisplay.innerHTML="";
+
+ if(song.name){
+
+  const card=document.createElement("div");
+  card.className="song-card";
+
+  const title=document.createElement("h3");
+  title.textContent="🎵 "+song.name;
+  card.appendChild(title);
+
+  if(song.artist){
+   const artist=document.createElement("p");
+   artist.textContent="🎤 "+song.artist;
+   card.appendChild(artist);
+  }
+
+  if(song.note){
+   const note=document.createElement("p");
+   note.textContent="💌 "+song.note;
+   card.appendChild(note);
+  }
+
+  if(song.url){
+   const play=document.createElement("button");
+   play.textContent="▶️ Play Song";
+   play.onclick=()=>{
+    window.open(song.url,"_blank","noopener");
+   };
+   card.appendChild(play);
+  }
+
+  songDisplay.appendChild(card);
+
+ }else{
+  songDisplay.textContent="No song added yet ❤️";
+ }
 }
 
-function shareWhatsApp(){
- const message=messages[selectedDate]||"";
- if(message) window.open("https://wa.me/?text="+encodeURIComponent(message)," _blank");
+/* ----------------------------------
+   SAVE MESSAGE
+---------------------------------- */
+
+async function saveMessage(){
+
+ if(!db || !isAdmin || !selectedDate){
+  document.getElementById("messageStatus").textContent=
+   "Please login and choose a date.";
+  return;
+ }
+
+ const message=document.getElementById("messageInput").value;
+
+ document.getElementById("messageStatus").textContent="Saving...";
+
+ const {error}=await db
+  .from("daily_messages")
+  .upsert({
+   date_key:selectedDate,
+   message:message,
+   updated_at:new Date().toISOString()
+  });
+
+ if(error){
+  document.getElementById("messageStatus").textContent=
+   "Save failed: "+error.message;
+  return;
+ }
+
+ messages[selectedDate]=message;
+
+ document.getElementById("messageStatus").textContent=
+  "Message saved successfully ❤️";
+
+ renderCalendar();
+ showSelectedMessage();
 }
+
+/* ----------------------------------
+   SAVE SONG
+---------------------------------- */
+
+async function saveSong(){
+
+ if(!db || !isAdmin || !selectedDate){
+  document.getElementById("songStatus").textContent=
+   "Please login and select a date.";
+  return;
+ }
+
+ const name=document.getElementById("songName").value.trim();
+ const artist=document.getElementById("songArtist").value.trim();
+ const url=document.getElementById("songUrl").value.trim();
+ const note=document.getElementById("songNote").value.trim();
+
+ if(!name){
+  document.getElementById("songStatus").textContent=
+   "Enter a song name.";
+  return;
+ }
+
+ if(url){
+  try{
+   const parsed=new URL(url);
+
+   if(parsed.protocol!=="https:"){
+    throw new Error("Invalid link");
+   }
+
+   const host=parsed.hostname.toLowerCase();
+
+   if(!(
+    host==="youtube.com" ||
+    host.endsWith(".youtube.com") ||
+    host==="youtu.be" ||
+    host==="spotify.com" ||
+    host.endsWith(".spotify.com")
+   )){
+    throw new Error("Use a YouTube or Spotify link.");
+   }
+
+  }catch(error){
+   document.getElementById("songStatus").textContent=
+    "Please enter a valid YouTube or Spotify link.";
+   return;
+  }
+ }
+
+ document.getElementById("songStatus").textContent=
+  "Saving song...";
+
+ const {error}=await db
+  .from("daily_messages")
+  .upsert({
+   date_key:selectedDate,
+   song_name:name,
+   artist:artist,
+   song_url:url,
+   song_note:note
+  });
+
+ if(error){
+  document.getElementById("songStatus").textContent=
+   "Song save failed: "+error.message;
+  return;
+ }
+
+ songs[selectedDate]={name,artist,url,note};
+
+ document.getElementById("songStatus").textContent=
+  "Song saved successfully ❤️";
+
+ renderCalendar();
+ showSelectedMessage();
+}
+
+/* ----------------------------------
+   DELETE SONG
+---------------------------------- */
+
+async function deleteSong(){
+
+ if(!db || !isAdmin || !selectedDate){
+  document.getElementById("songStatus").textContent=
+   "Please login and select a date.";
+  return;
+ }
+
+ const {error}=await db
+  .from("daily_messages")
+  .update({
+   song_name:null,
+   artist:null,
+   song_url:null,
+   song_note:null
+  })
+  .eq("date_key",selectedDate);
+
+ if(error){
+  document.getElementById("songStatus").textContent=
+   "Delete failed: "+error.message;
+  return;
+ }
+
+ songs[selectedDate]={
+  name:"",
+  artist:"",
+  url:"",
+  note:""
+ };
+
+ document.getElementById("songStatus").textContent=
+  "Song deleted.";
+
+ renderCalendar();
+ showSelectedMessage();
+}
+
+/* ----------------------------------
+   START
+---------------------------------- */
 
 renderCalendar();
 setupDatabase();
+
 </script>
 </body>
 </html>
