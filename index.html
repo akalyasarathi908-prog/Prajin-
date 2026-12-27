@@ -1,817 +1,384 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#ffffff">
-  <title>For Prajin · 365 Days With You | 2027</title>
-  <style>
-    :root {
-      --ink: #292929;
-      --muted: #858585;
-      --line: #eeeeee;
-      --soft: #f8f7f5;
-      --pink: #e8a8b8;
-      --pink-dark: #b96f85;
-      --locked: #f3f3f3;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0; background: #fff; color: var(--ink);
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-    }
-    .wrap { width: min(920px, 92%); margin: 0 auto; padding: 42px 0 64px; }
-    .welcome { min-height: 85vh; display: flex; align-items: 
-<!DOCTYPE html>
-<html lang="en">
-<head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#ffffff">
-<title>For Prajin · 365 Days With You | 2027</title>
-
+<title>For Prajin ❤️</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <style>
-:root{
-  --ink:#292929;
-  --muted:#858585;
-  --line:#eeeeee;
-  --pink:#e8a8b8;
-  --pink-dark:#b96f85;
-}
 *{box-sizing:border-box}
 body{
-  margin:0;
-  background:#fff;
-  color:var(--ink);
-  font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+ margin:0;
+ font-family:Georgia,serif;
+ background:#F3F0E7;
+ color:#41483D;
+ text-align:center
 }
-.wrap{width:min(920px,92%);margin:auto;padding:35px 0 55px}
-
-/* Welcome */
-.welcome{
-  min-height:90vh;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  text-align:center;
-  padding:20px;
+header{padding:25px 15px}
+h1{color:#536653}
+button{
+ border:0;
+ border-radius:22px;
+ padding:11px 18px;
+ background:#667B63;
+ color:#fff;
+ font-size:15px;
+ cursor:pointer;
+ margin:5px
 }
-.welcome-card{width:min(520px,100%)}
-.welcome-photo{
-  width:min(290px,78vw);
-  height:320px;
-  object-fit:cover;
-  object-position:center 25%;
-  border-radius:18px;
-  border:8px solid white;
-  box-shadow:0 8px 34px #00000012;
-}
-.eyebrow{
-  color:var(--pink-dark);
-  letter-spacing:.2em;
-  text-transform:uppercase;
-  font-size:11px;
-}
-.welcome h1{
-  font:400 clamp(35px,7vw,55px) Georgia,serif;
-  margin:22px 0 12px;
-}
-.subtitle{color:var(--muted);font-size:14px;line-height:1.8}
-.start-btn{
-  margin-top:24px;
-  border:0;
-  border-radius:99px;
-  padding:14px 24px;
-  background:#292929;
-  color:white;
-  font:inherit;
-  cursor:pointer;
-}
-
-/* Calendar */
+button:disabled{opacity:.45}
+.page{max-width:850px;margin:auto;padding:15px}
 #calendarApp{display:none}
-#calendarApp.visible{display:block}
-header{text-align:center;padding:20px 10px 30px}
-header h1{
-  font:400 clamp(34px,7vw,55px) Georgia,serif;
-  margin:12px 0 8px;
+.photo{
+ width:min(90%,340px);
+ height:300px;
+ object-fit:cover;
+ border-radius:22px;
+ box-shadow:0 5px 18px #77786633
 }
-.today{
-  display:inline-block;
-  margin-top:18px;
-  padding:9px 15px;
-  border:1px solid var(--line);
-  border-radius:99px;
-  color:#777;
-  font-size:12px;
+.panel{
+ background:#FAF9F4;
+ padding:18px;
+ border-radius:18px;
+ margin:18px auto;
+ box-shadow:0 3px 14px #77786618;
+ border:1px solid #E2E0D4
 }
-.month-nav{
-  display:flex;
-  gap:7px;
-  justify-content:center;
-  flex-wrap:wrap;
-  margin-bottom:25px;
+input,textarea{
+ width:100%;
+ padding:12px;
+ margin:7px 0;
+ border:1px solid #D5D6C8;
+ border-radius:10px;
+ font-size:15px;
+ background:#fffefa;
+ color:#41483D
 }
-.month-nav button,.action{
-  border:1px solid var(--line);
-  background:white;
-  color:#555;
-  border-radius:99px;
-  padding:10px 13px;
-  cursor:pointer;
-  font:inherit;
-  font-size:12px;
+textarea{min-height:120px;resize:vertical}
+.monthbar{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:8px
 }
-.month-nav button.active{
-  background:#292929;
-  color:white;
-  border-color:#292929;
+.monthbar h2{font-size:22px;color:#536653}
+.calendar{
+ display:grid;
+ grid-template-columns:repeat(7,1fr);
+ gap:6px
 }
-.month-title{
-  display:flex;
-  justify-content:space-between;
-  align-items:baseline;
-  margin:18px 2px 14px;
-}
-.month-title h2{font:400 27px Georgia,serif;margin:0}
-.month-title span{color:var(--muted);font-size:12px}
-.weekdays,.calendar{
-  display:grid;
-  grid-template-columns:repeat(7,minmax(0,1fr));
-  gap:8px;
-}
-.weekdays div{
-  text-align:center;
-  color:#aaa;
-  font-size:10px;
-  padding:8px 0;
+.dayname{
+ font-weight:bold;
+ padding:8px 0;
+ font-size:13px;
+ color:#71816C
 }
 .day{
-  min-height:76px;
-  border:1px solid var(--line);
-  background:white;
-  border-radius:12px;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  gap:7px;
-  color:#444;
-  cursor:pointer;
+ background:#FAF9F4;
+ border:1px solid #DDE1D5;
+ border-radius:10px;
+ min-height:62px;
+ padding:8px 2px;
+ color:#41483D
 }
-.day .num{font-size:16px}
-.day .state{font-size:9px;color:#aaa}
-.day.available{border-color:#e8c3cc;background:#fffafb}
-.day.available .state{color:var(--pink-dark)}
-.day.locked{background:#f3f3f3;color:#bcbcbc;cursor:not-allowed}
-.day:disabled{opacity:1}
-.day:not(:disabled):hover{border-color:var(--pink);transform:translateY(-2px)}
-.day.has-note{background:#fbf5f6;border-color:#e8c3cc}
-.day.has-note .state{color:var(--pink-dark)}
-
-/* January 7 birthday */
+.day.has-note{
+ background:#E2E9DC;
+ border-color:#91A28A
+}
 .day.birthday{
-  background:linear-gradient(145deg,#fff4f6,#fff8e9);
-  border:2px solid #dfb77b;
-  box-shadow:0 3px 12px #e6c99b30;
+ background:#E9DFC5;
+ border:2px solid #B39A67
 }
-.day.birthday .num{color:#a56e35;font-weight:600}
-.day.birthday .state{color:#a56e35;font-weight:600}
-.birthday-heading{
-  color:#a56e35;
-  font-size:11px;
-  letter-spacing:.13em;
-  text-transform:uppercase;
-  margin:0 0 12px;
-}
-.note{
-  color:var(--muted);
-  text-align:center;
-  font-size:11px;
-  line-height:1.8;
-  margin:22px 0;
-}
-
-/* Message window */
-.overlay{
-  display:none;
-  position:fixed;
-  z-index:10;
-  inset:0;
-  background:#19191966;
-  padding:18px;
-  align-items:center;
-  justify-content:center;
-}
-.overlay.show{display:flex}
-.modal{
-  background:white;
-  width:min(460px,100%);
-  max-height:90vh;
-  overflow-y:auto;
-  padding:30px 25px 24px;
-  border-radius:20px;
-  text-align:center;
-  box-shadow:0 20px 70px #0002;
-}
-.modal.birthday-modal{
-  border:2px solid #dfb77b;
-  background:linear-gradient(160deg,#fff,#fffaf0);
-}
-.modal .small{
-  color:var(--pink-dark);
-  letter-spacing:.15em;
-  font-size:10px;
-  text-transform:uppercase;
-}
-.modal h3{font:400 27px Georgia,serif;margin:12px 0 18px}
-.message{
-  font:18px/1.8 Georgia,serif;
-  color:#555;
-  white-space:pre-wrap;
-  overflow-wrap:anywhere;
-}
-.no-note{color:#aaa;font-size:12px;margin:20px 0}
-.modal-actions{
-  display:flex;
-  justify-content:center;
-  flex-wrap:wrap;
-  gap:8px;
-  margin-top:22px;
-}
-.action.primary{background:#292929;color:white;border-color:#292929}
-.close{
-  margin-top:18px;
-  border:0;
-  background:none;
-  color:#999;
-  cursor:pointer;
-  font:inherit;
-  font-size:12px;
-}
-#editorArea{display:none;margin-top:22px}
-#messageInput{
-  width:100%;
-  min-height:130px;
-  border:1px solid #e6dada;
-  border-radius:10px;
-  padding:13px;
-  font:16px/1.6 Georgia,serif;
-  resize:vertical;
-}
-#saveStatus{font-size:12px;color:var(--pink-dark)}
-
-/* Private editor */
-#adminArea{
-  display:none;
-  max-width:450px;
-  margin:35px auto;
-  padding:22px;
-  border:1px solid var(--line);
-  border-radius:15px;
-}
-#adminArea input{
-  width:100%;
-  padding:12px;
-  margin:7px 0;
-  border:1px solid var(--line);
-  border-radius:8px;
-  font:inherit;
-}
-#loginStatus{font-size:12px;color:var(--pink-dark)}
-footer{
-  text-align:center;
-  margin-top:40px;
-  color:#aaa;
-  font:13px Georgia,serif;
-}
-@media(max-width:520px){
-  .wrap{padding-top:20px}
-  .weekdays,.calendar{gap:5px}
-  .day{min-height:59px;border-radius:9px}
-  .day .num{font-size:14px}
-  .day .state{font-size:8px}
-  .month-title h2{font-size:24px}
-}
+.day:disabled{opacity:.45;cursor:not-allowed}
+.small{font-size:12px;color:#7D8274}
+#status{white-space:pre-wrap;font-size:14px}
+.hidden{display:none}
 </style>
 </head>
-
 <body>
 
-<!-- WELCOME PAGE -->
-<section class="welcome" id="welcomeScreen">
-  <div class="welcome-card">
-    <div class="eyebrow">a little surprise, made with love</div>
+<header>
+<h1>For Prajin ❤️</h1>
+<p>A little memory for every day of 2027</p>
+</header>
 
-    <img class="welcome-photo"
-      src="prajin-memory.jpg"
-      alt="A special memory">
+<main class="page">
 
-    <h1>Hey Prajin 🤍</h1>
-
-    <p class="subtitle">
-      Oru chinna memory… and 365 little messages, just for you.
-      Every day, one new reason to smile.
-    </p>
-
-    <button class="start-btn" onclick="openCalendar()">
-      Open your 2027 calendar ♡
-    </button>
-  </div>
+<section id="welcome">
+<img class="photo" src="Prajin-memory.jpg" alt="Our memory">
+<h2>Our Little Calendar ❤️</h2>
+<p>Every day has a place for a memory.</p>
+<button onclick="openCalendar()">Open Our Calendar ❤️</button>
 </section>
 
-<!-- CALENDAR PAGE -->
-<div id="calendarApp">
-<main class="wrap">
+<section id="calendarApp">
+<div class="panel">
+<h2>Owner Login</h2>
+<p class="small">Login to write and save your own messages.</p>
+<input id="email" type="email" placeholder="Your email">
+<input id="password" type="password" placeholder="Password">
+<button onclick="login()">Login</button>
+<button onclick="logout()" id="logoutBtn" class="hidden">Logout</button>
+<p id="status"></p>
+</div>
 
-  <header>
-    <div class="eyebrow">A little love, every day</div>
-    <h1>365 Days With You</h1>
-    <div class="subtitle">
-      One calendar. 365 little reminders.<br>
-      Made just for you, with love.
-    </div>
-    <div class="today" id="todayLabel"></div>
-  </header>
+<div class="panel">
+<div class="monthbar">
+<button onclick="changeMonth(-1)">❮</button>
+<h2 id="monthTitle"></h2>
+<button onclick="changeMonth(1)">❯</button>
+</div>
+<div class="calendar" id="calendar"></div>
+<p class="small">🔒 Future dates unlock for visitors on that date.</p>
+</div>
 
-  <nav class="month-nav" id="monthNav"></nav>
-
-  <section>
-    <div class="month-title">
-      <h2 id="monthTitle">January</h2>
-      <span id="monthCount"></span>
-    </div>
-
-    <div class="weekdays">
-      <div>SUN</div><div>MON</div><div>TUE</div>
-      <div>WED</div><div>THU</div><div>FRI</div><div>SAT</div>
-    </div>
-
-    <div class="calendar" id="calendar"></div>
-  </section>
-
-  <p class="note">
-    A new note opens on its date. Earlier notes stay open.
-    Future dates stay locked. 🤍
-  </p>
-
-  <!-- PRIVATE EDITOR -->
-  <section id="adminArea">
-    <h3 style="font:400 24px Georgia,serif;text-align:center">
-      Your private editor ♡
-    </h3>
-
-    <div id="loginForm">
-      <input id="email" type="email" placeholder="Your email">
-      <input id="password" type="password" placeholder="Your password">
-      <button class="action primary" onclick="login()">Login</button>
-    </div>
-
-    <button class="action" id="logoutButton"
-      style="display:none" onclick="logout()">Logout</button>
-
-    <p id="loginStatus"></p>
-  </section>
-
-  <p style="text-align:center">
-    <button class="action" onclick="showAdmin()">Private editor</button>
-    <button class="action" onclick="showWelcome()">Home ♡</button>
-  </p>
-
-  <footer>made with love · Prajin & Akalya ♡</footer>
+<div class="panel" id="messagePanel">
+<h2 id="selectedDate">Choose a date ❤️</h2>
+<div id="visitorMessage"></div>
+<div id="editor" class="hidden">
+<textarea id="messageInput" placeholder="Write your own message here..."></textarea>
+<button onclick="saveMessage()">Save Message ❤️</button>
+</div>
+<div id="shareButtons" class="hidden">
+<button onclick="copyMessage()">Copy Message</button>
+<button onclick="shareWhatsApp()">Share on WhatsApp</button>
+</div>
+<p id="messageStatus"></p>
+</div>
+</section>
 </main>
-</div>
-
-<!-- MESSAGE WINDOW -->
-<div class="overlay" id="overlay" role="dialog" aria-modal="true">
-  <div class="modal" id="messageModal">
-
-    <div class="birthday-heading" id="birthdayHeading" style="display:none">
-      🎂 Prajin's Birthday · January 7
-    </div>
-
-    <div class="small">your little note</div>
-    <h3 id="modalTitle"></h3>
-
-    <div class="message" id="messageText"></div>
-    <div class="no-note" id="noNote" style="display:none">
-      No note has been added for this day yet.
-    </div>
-
-    <!-- Only the logged-in owner can write -->
-    <div id="editorArea">
-      <textarea id="messageInput"
-        placeholder="Write your own note for this day..."></textarea>
-
-      <button class="action primary" onclick="saveMessage()">
-        Save my note ♡
-      </button>
-
-      <p id="saveStatus"></p>
-    </div>
-
-    <div class="modal-actions" id="shareActions">
-      <button class="action primary" id="shareBtn">
-        Share on WhatsApp ↗️
-      </button>
-      <button class="action" id="copyBtn">Copy note</button>
-    </div>
-
-    <button class="close" onclick="closeMessage()">Close</button>
-  </div>
-</div>
 
 <script>
+/* Add your Supabase Project URL and Publishable key below */
+const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
+const SUPABASE_KEY = "YOUR_SUPABASE_PUBLISHABLE_KEY";
 
-// SUPABASE SETTINGS
-// Keep your existing Project URL and Publishable key here.
-const SUPABASE_URL = "https://dmnryyngzctrtkuebtbx.supabase.co/rest/v1/";
-const SUPABASE_KEY = "sb_publishable_0YOzV_uKLSMiRjpVuPSUJw_7CGvWb-X";
-
-// Keep false for real date-based unlocking.
-// Temporarily set true only when testing.
-const TEST_MODE = false;
-
-const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+let db = null;
+let isAdmin = false;
+let messages = {};
+let selectedDate = "";
+let currentMonth = 0;
+let currentYear = 2027;
 
 const monthNames = [
-  "January","February","March","April","May","June",
-  "July","August","September","October","November","December"
+"January","February","March","April","May","June",
+"July","August","September","October","November","December"
 ];
 
-let messages = {};
-let selectedMonth = 0;
-let selectedKey = "";
-let selectedMessage = "";
-let isAdmin = false;
-
-const now = new Date();
-const realToday = new Date(
-  now.getFullYear(),now.getMonth(),now.getDate()
-);
-
-const start2027 = new Date(2027,0,1);
-const end2027 = new Date(2027,11,31);
-
-const calendar = document.getElementById("calendar");
-const monthNav = document.getElementById("monthNav");
-const overlay = document.getElementById("overlay");
-
-// Date format: YYYY-MM-DD
-function dateKey(year,month,day){
-  return year + "-" +
-    String(month+1).padStart(2,"0") + "-" +
-    String(day).padStart(2,"0");
-}
-
-// Unlock dates only when their day arrives
-function isUnlocked(key){
-  if(TEST_MODE) return true;
-
-  const todayKey = dateKey(
-    realToday.getFullYear(),
-    realToday.getMonth(),
-    realToday.getDate()
-  );
-
-  return key <= todayKey;
-}
-
-// Welcome page
 function openCalendar(){
-  document.getElementById("welcomeScreen").style.display = "none";
-  document.getElementById("calendarApp").classList.add("visible");
-  render();
-  window.scrollTo({top:0,behavior:"smooth"});
+ document.getElementById("welcome").style.display="none";
+ document.getElementById("calendarApp").style.display="block";
+ renderCalendar();
 }
 
-function showWelcome(){
-  document.getElementById("calendarApp").classList.remove("visible");
-  document.getElementById("welcomeScreen").style.display = "flex";
-  closeMessage();
-  window.scrollTo({top:0,behavior:"smooth"});
+function showStatus(message){
+ document.getElementById("status").textContent=message;
 }
 
-// Month buttons
-function renderNav(){
-  monthNav.innerHTML = "";
-
-  monthNames.forEach((name,index)=>{
-    const button = document.createElement("button");
-    button.textContent = name.slice(0,3);
-
-    if(index === selectedMonth){
-      button.classList.add("active");
-    }
-
-    button.addEventListener("click",()=>{
-      selectedMonth = index;
-      closeMessage();
-      render();
-    });
-
-    monthNav.appendChild(button);
-  });
+function todayKey(){
+ const parts=new Intl.DateTimeFormat("en-CA",{
+  timeZone:"Asia/Kolkata",year:"numeric",month:"2-digit",day:"2-digit"
+ }).format(new Date());
+ return parts;
 }
 
-// Calendar
-function render(){
-  renderNav();
-
-  document.getElementById("monthTitle").textContent =
-    monthNames[selectedMonth];
-
-  const daysInMonth =
-    new Date(2027,selectedMonth+1,0).getDate();
-
-  document.getElementById("monthCount").textContent =
-    daysInMonth + " days";
-
-  calendar.innerHTML = "";
-
-  const firstWeekday =
-    new Date(2027,selectedMonth,1).getDay();
-
-  for(let blank=0;blank<firstWeekday;blank++){
-    calendar.appendChild(document.createElement("div"));
+function setupDatabase(){
+ try{
+  if(window.supabase &&
+     SUPABASE_URL.startsWith("https://") &&
+     SUPABASE_KEY !== "YOUR_SUPABASE_PUBLISHABLE_KEY"){
+    db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+    loadMessages();
+    checkSession();
+  }else{
+    showStatus("Add your Supabase Project URL and Publishable key in the code.");
   }
-
-  for(let day=1;day<=daysInMonth;day++){
-
-    const key = dateKey(2027,selectedMonth,day);
-    const isBirthday = selectedMonth === 0 && day === 7;
-    const available = isUnlocked(key);
-    const hasNote = !!(messages[key] && messages[key].trim());
-
-    const button = document.createElement("button");
-    button.className = "day";
-
-    if(available){
-      button.classList.add("available");
-    }else{
-      button.classList.add("locked");
-    }
-
-    if(hasNote) button.classList.add("has-note");
-    if(isBirthday) button.classList.add("birthday");
-
-    button.disabled = !available;
-
-    const number = document.createElement("span");
-    number.className = "num";
-    number.textContent = day;
-
-    const state = document.createElement("span");
-    state.className = "state";
-
-    if(isBirthday){
-      state.textContent = available ? "🎂 BIRTHDAY" : "🎂 SPECIAL DAY";
-    }else if(!available){
-      state.textContent = "LOCKED";
-    }else{
-      state.textContent = hasNote ? "♡ NOTE" : "♡ OPEN";
-    }
-
-    button.appendChild(number);
-    button.appendChild(state);
-
-    if(available){
-      button.addEventListener("click",()=>openMessage(key,isBirthday));
-    }
-
-    calendar.appendChild(button);
-  }
+ }catch(error){
+  showStatus("Supabase error: "+error.message);
+ }
 }
 
-// Open selected day's note
-function openMessage(key,isBirthday){
-  if(!isUnlocked(key)) return;
-
-  selectedKey = key;
-  selectedMessage = messages[key] || "";
-
-  const parts = key.split("-");
-  const month = Number(parts[1])-1;
-  const day = Number(parts[2]);
-
-  document.getElementById("modalTitle").textContent =
-    monthNames[month] + " " + day + ", 2027";
-
-  document.getElementById("messageText").textContent =
-    selectedMessage;
-
-  document.getElementById("messageText").style.display =
-    selectedMessage ? "block" : "none";
-
-  document.getElementById("noNote").style.display =
-    selectedMessage ? "none" : "block";
-
-  document.getElementById("messageInput").value =
-    selectedMessage;
-
-  document.getElementById("editorArea").style.display =
-    isAdmin ? "block" : "none";
-
-  document.getElementById("shareActions").style.display =
-    selectedMessage ? "flex" : "none";
-
-  document.getElementById("saveStatus").textContent = "";
-
-  document.getElementById("birthdayHeading").style.display =
-    isBirthday ? "block" : "none";
-
-  document.getElementById("messageModal").classList.toggle(
-    "birthday-modal",isBirthday
-  );
-
-  overlay.classList.add("show");
+async function loadMessages(){
+ if(!db) return;
+ const {data,error}=await db.from("daily_messages")
+  .select("date_key,message");
+ if(error){
+  showStatus("Load error: "+error.message);
+  return;
+ }
+ messages={};
+ data.forEach(item=>{
+  messages[item.date_key]=item.message;
+ });
+ renderCalendar();
+ showSelectedMessage();
 }
 
-function closeMessage(){
-  overlay.classList.remove("show");
+async function checkSession(){
+ if(!db) return;
+ const {data,error}=await db.auth.getSession();
+ if(error){
+  showStatus("Login check error: "+error.message);
+  return;
+ }
+ setAdmin(!!data.session);
 }
 
-// Save only the note you type
-async function saveMessage(){
-  if(!isAdmin || !selectedKey) return;
-
-  const message =
-    document.getElementById("messageInput").value;
-
-  document.getElementById("saveStatus").textContent =
-    "Saving...";
-
-  const {error} = await db
-    .from("daily_messages")
-    .upsert({
-      date_key:selectedKey,
-      message:message,
-      updated_at:new Date().toISOString()
-    });
-
-  if(error){
-    document.getElementById("saveStatus").textContent =
-      "Save failed: " + error.message;
-
-    console.error("Save error:",error);
-    return;
-  }
-
-  messages[selectedKey] = message;
-  selectedMessage = message;
-
-  document.getElementById("messageText").textContent = message;
-  document.getElementById("messageText").style.display =
-    message ? "block" : "none";
-
-  document.getElementById("noNote").style.display =
-    message ? "none" : "block";
-
-  document.getElementById("shareActions").style.display =
-    message ? "flex" : "none";
-
-  document.getElementById("saveStatus").textContent =
-    "Your note is saved ♡";
-
-  render();
-}
-
-// Copy only your typed note
-document.getElementById("copyBtn").addEventListener("click",async()=>{
-  if(!selectedMessage) return;
-
-  try{
-    await navigator.clipboard.writeText(selectedMessage);
-    document.getElementById("copyBtn").textContent = "Copied ✓";
-
-    setTimeout(()=>{
-      document.getElementById("copyBtn").textContent = "Copy note";
-    },1500);
-  }catch(error){
-    alert("Copy is not available here.");
-  }
-});
-
-// Share only your typed note
-document.getElementById("shareBtn").addEventListener("click",()=>{
-  if(!selectedMessage) return;
-
-  const url = "https://wa.me/?text=" +
-    encodeURIComponent(selectedMessage);
-
-  window.open(url,"_blank");
-});
-
-// Private editor
-function showAdmin(){
-  const area = document.getElementById("adminArea");
-
-  area.style.display =
-    area.style.display === "block" ? "none" : "block";
-
-  area.scrollIntoView({behavior:"smooth",block:"center"});
+function setAdmin(value){
+ isAdmin=value;
+ document.getElementById("logoutBtn").classList.toggle("hidden",!value);
+ document.getElementById("editor").classList.toggle("hidden",!value);
+ renderCalendar();
+ showSelectedMessage();
 }
 
 async function login(){
-  const email = document.getElementById("email").value.trim();
-  const password = document.getElementById("password").value;
-
-  const status = document.getElementById("loginStatus");
-  status.textContent = "Logging in...";
-
-  const {error} = await db.auth.signInWithPassword({
-    email:email,
-    password:password
-  });
-
-  if(error){
-    status.textContent = "Login failed: " + error.message;
-  }
+ if(!db){
+  showStatus("Supabase connection is not ready. Check the URL and key.");
+  return;
+ }
+ const email=document.getElementById("email").value.trim();
+ const password=document.getElementById("password").value;
+ if(!email || !password){
+  showStatus("Enter your email and password.");
+  return;
+ }
+ showStatus("Logging in...");
+ const {data,error}=await db.auth.signInWithPassword({email,password});
+ if(error){
+  showStatus("Login failed: "+error.message);
+  return;
+ }
+ setAdmin(!!data.session);
+ showStatus("Login successful ❤️");
+ await loadMessages();
 }
 
 async function logout(){
-  await db.auth.signOut();
+ if(!db) return;
+ const {error}=await db.auth.signOut();
+ if(error){
+  showStatus("Logout error: "+error.message);
+  return;
+ }
+ setAdmin(false);
+ showStatus("Logged out.");
 }
 
-async function updateLoginState(){
-  const {data,error} = await db.auth.getSession();
+function renderCalendar(){
+ const calendar=document.getElementById("calendar");
+ if(!calendar) return;
+ calendar.innerHTML="";
+ document.getElementById("monthTitle").textContent=
+  monthNames[currentMonth]+" "+currentYear;
 
-  if(error) return;
+ ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].forEach(day=>{
+  const el=document.createElement("div");
+  el.className="dayname";
+  el.textContent=day;
+  calendar.appendChild(el);
+ });
 
-  isAdmin = !!data.session;
+ const firstDay=new Date(currentYear,currentMonth,1).getDay();
+ const totalDays=new Date(currentYear,currentMonth+1,0).getDate();
 
-  document.getElementById("loginForm").style.display =
-    isAdmin ? "none" : "block";
+ for(let i=0;i<firstDay;i++){
+  calendar.appendChild(document.createElement("div"));
+ }
 
-  document.getElementById("logoutButton").style.display =
-    isAdmin ? "inline-block" : "none";
+ for(let day=1;day<=totalDays;day++){
+  const key=currentYear+"-"+String(currentMonth+1).padStart(2,"0")+"-"+String(day).padStart(2,"0");
+  const btn=document.createElement("button");
+  btn.className="day";
+  btn.textContent=day;
+  if(messages[key]) btn.classList.add("has-note");
+  if(key==="2027-01-07") btn.classList.add("birthday");
 
-  document.getElementById("loginStatus").textContent =
-    isAdmin
-      ? "You are logged in. You can write your notes ♡"
-      : "";
-
-  if(selectedKey){
-    const isBirthday =
-      selectedKey === "2027-01-07";
-
-    openMessage(selectedKey,isBirthday);
-  }
+  const locked=!isAdmin && key>todayKey();
+  btn.disabled=locked;
+  if(locked) btn.title="This date is not unlocked yet.";
+  btn.onclick=()=>selectDate(key);
+  calendar.appendChild(btn);
+ }
 }
 
-db.auth.onAuthStateChange(()=>{
-  setTimeout(updateLoginState,0);
-});
-
-// Load notes from Supabase
-async function loadMessages(){
-  const {data,error} = await db
-    .from("daily_messages")
-    .select("date_key,message");
-
-  if(error){
-    console.error("Load error:",error);
-    return error;
-  }
-
-  messages = {};
-
-  data.forEach(item=>{
-    messages[item.date_key] = item.message;
-  });
-
-  return null;
+function changeMonth(amount){
+ currentMonth+=amount;
+ if(currentMonth<0){currentMonth=11;currentYear--;}
+ if(currentMonth>11){currentMonth=0;currentYear++;}
+ if(currentYear<2027){currentYear=2027;currentMonth=0;}
+ if(currentYear>2027){currentYear=2027;currentMonth=11;}
+ renderCalendar();
 }
 
-// Start
-async function start(){
-  const status = document.getElementById("todayLabel");
-
-  if(SUPABASE_URL.includes("PASTE_") ||
-     SUPABASE_KEY.includes("PASTE_")){
-    status.textContent = "Supabase settings are missing.";
-    return;
-  }
-
-  status.textContent = "Loading your calendar...";
-
-  const error = await loadMessages();
-
-  if(error){
-    status.textContent = "Could not load notes. Please check Supabase.";
-  }else{
-    status.textContent =
-      "2027 · your year of little surprises 🤍";
-  }
-
-  await updateLoginState();
-  render();
+function selectDate(key){
+ selectedDate=key;
+ showSelectedMessage();
 }
 
-start();
+function showSelectedMessage(){
+ const heading=document.getElementById("selectedDate");
+ const output=document.getElementById("visitorMessage");
+ const editor=document.getElementById("editor");
+ const share=document.getElementById("shareButtons");
+ const input=document.getElementById("messageInput");
 
+ if(!selectedDate){
+  heading.textContent="Choose a date ❤️";
+  output.textContent="";
+  share.classList.add("hidden");
+  return;
+ }
+
+ heading.textContent=selectedDate;
+ const message=messages[selectedDate]||"";
+ output.textContent=message || (isAdmin ? "Write your message below ❤️" : "No saved message for this date yet.");
+
+ editor.classList.toggle("hidden",!isAdmin);
+ input.value=message;
+ share.classList.toggle("hidden",!message);
+}
+
+async function saveMessage(){
+ if(!db || !isAdmin){
+  document.getElementById("messageStatus").textContent="Please login first.";
+  return;
+ }
+ if(!selectedDate){
+  document.getElementById("messageStatus").textContent="Choose a date first.";
+  return;
+ }
+ const message=document.getElementById("messageInput").value;
+ document.getElementById("messageStatus").textContent="Saving...";
+ const {error}=await db.from("daily_messages").upsert({
+  date_key:selectedDate,
+  message:message,
+  updated_at:new Date().toISOString()
+ });
+ if(error){
+  document.getElementById("messageStatus").textContent="Save failed: "+error.message;
+  return;
+ }
+ messages[selectedDate]=message;
+ document.getElementById("messageStatus").textContent="Saved successfully ❤️";
+ renderCalendar();
+ showSelectedMessage();
+}
+
+function copyMessage(){
+ const message=messages[selectedDate]||"";
+ if(message) navigator.clipboard.writeText(message)
+  .then(()=>document.getElementById("messageStatus").textContent="Copied ❤️")
+  .catch(()=>document.getElementById("messageStatus").textContent="Copy failed. Please copy the text manually.");
+}
+
+function shareWhatsApp(){
+ const message=messages[selectedDate]||"";
+ if(message) window.open("https://wa.me/?text="+encodeURIComponent(message)," _blank");
+}
+
+renderCalendar();
+setupDatabase();
 </script>
 </body>
 </html>
